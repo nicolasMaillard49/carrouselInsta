@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="fr" style="--grid-line: rgba(128,128,128,0.22); --grid-line-strong: rgba(128,128,128,0.32);"><head>
+<meta charset="UTF-8">
+<title>NMF · Un site qui vend, c'est —</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=DM+Sans:wght@300;400;500&display=swap');
+
+:root {
+  --v:    #7B4FE0;
+  --paper: #F6F1E4;
+  --paper2:#EFE9DA;
+  --ink:   #141414;
+  --mut:   #6B6B6B;
+  /* Quadrillage Style 2 — modifiable via l'éditeur (setGridColor) */
+  --grid-line:        rgba(80,100,140,0.22);
+  --grid-line-strong: rgba(80,100,140,0.32);
+  --w:     1080px;
+  --h:     1350px;
+  --sc:    0.34;
+
+  --fluo-pink:   #F8B5C5;
+  --fluo-green:  #C8F0A8;
+  --fluo-violet: #D8C5F5;
+  --fluo-cyan:   #A8E8E0;
+  --fluo-rose:   #FBC5BE;
+  --fluo-yellow: #F2E96A;
+
+  --u-green:  #2E8B6E;
+  --u-red:    #C84444;
+  --u-violet: #8A56D5;
+  --u-orange: #D88240;
+  --u-blue:   #5685B5;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+html, body { background:#1a1a1a; }
+body {
+  display:flex; flex-direction:column; align-items:center;
+  padding:24px 12px 60px; gap:16px;
+  font-family:'DM Sans',sans-serif;
+}
+
+/* ============================================
+   PAPER TEXTURE — base éditoriale
+   ============================================ */
+.paper-bg {
+  position:absolute; inset:0;
+  background:
+    radial-gradient(ellipse at 18% 22%, rgba(0,0,0,0.008) 0%, transparent 55%),
+    radial-gradient(ellipse at 82% 78%, rgba(0,0,0,0.010) 0%, transparent 55%),
+    radial-gradient(ellipse at 50% 50%, rgba(0,0,0,0.008) 0%, transparent 70%),
+    linear-gradient(135deg, #FDFBF5 0%, #FAF7EE 50%, #F5F1E5 100%);
+  pointer-events:none;
+}
+/* Textures en gris neutre (pas de brun), opacités modérées — assez visible
+   pour le grain papier sans virer au sépia */
+.paper-noise {
+  position:absolute; inset:0;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='420' height='420'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.10  0 0 0 0 0.10  0 0 0 0 0.10  0 0 0 0.42 0'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='0.45'/></svg>");
+  background-size:420px 420px;
+  opacity:0.55;
+  mix-blend-mode:multiply;
+  pointer-events:none;
+}
+.paper-fibers {
+  position:absolute; inset:0;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='f'><feTurbulence type='turbulence' baseFrequency='0.012 0.55' numOctaves='2'/><feColorMatrix values='0 0 0 0 0.11  0 0 0 0 0.11  0 0 0 0 0.11  0 0 0 0.32 0'/></filter><rect width='100%' height='100%' filter='url(%23f)' opacity='0.55'/></svg>");
+  background-size:600px 600px;
+  opacity:0.4;
+  mix-blend-mode:multiply;
+  pointer-events:none;
+}
+
+/* ⛔ Pendant l'export PNG, html-to-image rend dans un foreignObject SVG où
+   mix-blend-mode:multiply finit par assombrir TOUT le contenu (texte + fond).
+   On neutralise les 2 calques texturés pendant l'export — la texture passe à
+   la trappe sur le PNG mais le rendu reste propre et lisible. */
+body.nmf-exporting .paper-noise,
+body.nmf-exporting .paper-fibers {
+  display:none !important;
+}
+
+/* ============================================
+   GRID PAPER — petits carreaux cahier d'écolier
+   Couleur pilotée par les variables --grid-line / --grid-line-strong
+   (modifiables depuis l'éditeur dashboard via setGridColor)
+   ============================================ */
+.grid-bg {
+  position:absolute; inset:0;
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 40px 40px;
+  background-position: 20px 20px;
+  pointer-events:none;
+  z-index:2;
+}
+.grid-bg::after {
+  content:'';
+  position:absolute; inset:0;
+  background-image:
+    linear-gradient(var(--grid-line-strong) 1.2px, transparent 1.2px),
+    linear-gradient(90deg, var(--grid-line-strong) 1.2px, transparent 1.2px);
+  background-size: 200px 200px;
+  background-position: 20px 20px;
+}
+
+/* ============================================
+   SCALED VIEWER
+   ============================================ */
+.sc-wrap {
+  width:calc(var(--w)*var(--sc));
+  height:calc(var(--h)*var(--sc));
+  position:relative; overflow:hidden;
+  border-radius:6px;
+  box-shadow:0 14px 50px rgba(0,0,0,0.55);
+  cursor:pointer;
+}
+.sc-inner {
+  width:var(--w); height:var(--h);
+  transform:scale(var(--sc));
+  transform-origin:top left;
+  position:absolute; top:0; left:0;
+}
+.slide {
+  width:1080px; height:1350px;
+  position:absolute; top:0; left:0;
+  display:none;
+  font-family:'Cormorant Garamond','Georgia',serif;
+  overflow:hidden;
+  color:var(--ink);
+}
+.slide.on { display:block; }
+
+.nmf-corner-logo {
+  position:absolute;
+  top:42px; left:42px;
+  width:48px; height:48px;
+  object-fit:contain;
+  z-index:30;
+  pointer-events:none;
+}
+
+.slide-num {
+  position:absolute; top:62px;
+  left:50%; transform:translateX(-50%);
+  font-size:13px; letter-spacing:4px;
+  font-family:'DM Sans',sans-serif;
+  color:var(--mut);
+  z-index:25;
+}
+
+.footer-nmf {
+  position:absolute;
+  bottom:42px; left:64px; right:64px;
+  display:flex; align-items:center;
+  justify-content:space-between;
+  font-size:12px; letter-spacing:3px;
+  font-family:'DM Sans',sans-serif;
+  color:var(--mut);
+  text-transform:uppercase;
+  z-index:25;
+}
+.footer-nmf .dot { display:inline-block; width:5px; height:5px; border-radius:50%; background:var(--v); margin:0 10px; vertical-align:middle; }
+
+/* MARKER HIGHLIGHTER — moitié de hauteur sur toute la longueur */
+.mark {
+  position:relative;
+  display:inline-block;
+  padding:0 6px;
+  z-index:1;
+  white-space:nowrap;
+}
+.mark::before {
+  content:'';
+  position:absolute;
+  left:-4px; right:-2px;
+  top:50%; bottom:-2px;       /* bottom-half du texte */
+  background:var(--c, var(--fluo-yellow));
+  z-index:-1;
+  border-radius: 3px 5px 4px 6px / 4px 3px 5px 4px;
+  transform:rotate(-0.6deg) skewX(-1.5deg);
+  opacity:0.85;
+  filter:url(#roughen);
+}
+/* .mark.full → identique mais avec un padding horizontal légèrement plus généreux */
+.mark.full::before {
+  top:50%;
+  opacity:0.82;
+}
+
+/* HAND-DRAWN UNDERLINE */
+.uline {
+  position:relative;
+  display:inline-block;
+  padding-bottom:6px;
+}
+.uline svg {
+  position:absolute;
+  left:-4px; right:-4px;
+  bottom:-10px;
+  width:calc(100% + 8px);
+  height:14px;
+  pointer-events:none;
+}
+
+/* NAV */
+.nav { display:flex; align-items:center; gap:14px; margin-top:6px; }
+.nav-btn {
+  background:rgba(255,255,255,0.07);
+  border:1px solid rgba(255,255,255,0.15);
+  color:rgba(255,255,255,0.72);
+  padding:9px 18px; border-radius:6px;
+  cursor:pointer; font-size:13px;
+  font-family:'DM Sans',sans-serif;
+  transition:all .18s;
+}
+.nav-btn:hover { background:rgba(123,79,224,0.28); border-color:rgba(123,79,224,0.5); }
+.dots { display:flex; gap:6px; }
+.dot-nav {
+  width:6px; height:6px; border-radius:50%;
+  background:rgba(255,255,255,0.2); cursor:pointer;
+  transition:all .2s;
+}
+.dot-nav.on { background:var(--v); width:22px; border-radius:3px; }
+.ctr { font-size:11px; color:rgba(255,255,255,0.32); font-family:'DM Sans',sans-serif; letter-spacing:2px; }
+
+/* CAPTION */
+.caption-block {
+  width:calc(var(--w)*var(--sc));
+  margin-top:18px;
+  background:#fff;
+  border:1px solid rgba(123,79,224,0.25);
+  border-radius:8px;
+  padding:18px 22px;
+  font-family:'DM Sans',sans-serif;
+}
+.caption-block header {
+  display:flex; align-items:center; justify-content:space-between;
+  margin-bottom:14px;
+}
+.caption-tag {
+  font-size:11px; letter-spacing:3px;
+  color:#7B4FE0; text-transform:uppercase;
+}
+.caption-copy {
+  background:#7B4FE0; color:#fff; border:none;
+  padding:8px 14px; border-radius:5px;
+  font-size:12px; cursor:pointer;
+  font-family:'DM Sans',sans-serif;
+  transition:background .15s;
+}
+.caption-copy:hover { background:#5d36b8; }
+.caption-copy.ok { background:#2e8b6e; }
+.caption-body {
+  font-family:'DM Sans',sans-serif;
+  font-size:13.5px; line-height:1.65;
+  color:#222;
+  white-space:pre-wrap;
+  background:#FAF7F2;
+  padding:14px 16px;
+  border-radius:5px;
+  max-height:260px;
+  overflow-y:auto;
+}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/html-to-image@1.11.13/dist/html-to-image.js"></script></head>
+<body style="overflow: hidden;" class="">
+
+<svg width="0" height="0" style="position:absolute">
+  <filter id="roughen">
+    <feTurbulence type="fractalNoise" baseFrequency="0.025" numOctaves="2" seed="3"></feTurbulence>
+    <feDisplacementMap in="SourceGraphic" scale="2.5"></feDisplacementMap>
+  </filter>
+</svg>
+
+<div class="sc-wrap" onclick="next()" style="cursor: default;">
+<div class="sc-inner" id="si" style="">
+
+<!-- ============================================
+     SLIDE 1 — COVER · Amorce seule
+     ============================================ -->
+<div class="slide" style="background:#FAF7EE;">
+  <div class="paper-bg"></div>
+  <div class="paper-fibers"></div>
+  <div class="paper-noise"></div>
+
+  <img class="nmf-corner-logo" src="/assets/logo-nmf-symbol.png" alt="NMF">
+  <div class="slide-num">NMF · 01 / 08</div>
+
+  <!-- Centré verticalement — le trait part du texte et touche le bord droit
+       de la slide pour créer la continuité visuelle avec l'arbre de la slide 2 -->
+  <div style="position:absolute; top:44%; left:60px; right:0; transform:translateY(-50%); display:flex; align-items:center; gap:20px; z-index:5;">
+    <div style="font-family:'Cormorant Garamond',serif; font-size:72px; font-weight:500; color:var(--ink); letter-spacing:-0.5px; white-space:nowrap;">
+      Un site qui <span class="mark" style="--c:var(--fluo-yellow); font-style:italic;">vend</span>, c'est
+    </div>
+    <div style="flex:1; height:3px; background:var(--ink); min-width:60px;"></div>
+  </div>
+
+  <div class="footer-nmf">
+    <div>NMF AGENCE WEB</div>
+    <div>BORDEAUX <span class="dot"></span> NÎMES</div>
+  </div>
+</div>
+
+
+<!-- ============================================
+     SLIDE 2 — ARBRE PATTES D'OISEAU
+     ============================================ -->
+<div class="slide" style="background:#FAF7EE;">
+  <div class="paper-bg"></div>
+  <div class="paper-fibers"></div>
+  <div class="paper-noise"></div>
+
+  <img class="nmf-corner-logo" src="/assets/logo-nmf-symbol.png" alt="NMF">
+  <div class="slide-num">NMF · 02 / 08</div>
+
+  <!-- Tree centré verticalement (légèrement remonté) -->
+  <svg viewBox="0 0 1080 760" style="position:absolute; top:44%; left:0; transform:translateY(-50%); width:1080px; height:760px; z-index:5;">
+    <!-- Trunk -->
+    <line x1="0" y1="380" x2="320" y2="380" stroke="#141414" stroke-width="3" stroke-linecap="round"></line>
+
+    <!-- 5 branches -->
+    <line x1="320" y1="380" x2="430" y2="160" stroke="#141414" stroke-width="2.5" stroke-linecap="round"></line>
+    <circle cx="430" cy="160" r="7" fill="#141414"></circle>
+
+    <line x1="320" y1="380" x2="500" y2="270" stroke="#141414" stroke-width="2.5" stroke-linecap="round"></line>
+    <circle cx="500" cy="270" r="7" fill="#141414"></circle>
+
+    <line x1="320" y1="380" x2="540" y2="380" stroke="#141414" stroke-width="2.5" stroke-linecap="round"></line>
+    <circle cx="540" cy="380" r="7" fill="#141414"></circle>
+
+    <line x1="320" y1="380" x2="500" y2="490" stroke="#141414" stroke-width="2.5" stroke-linecap="round"></line>
+    <circle cx="500" cy="490" r="7" fill="#141414"></circle>
+
+    <line x1="320" y1="380" x2="430" y2="600" stroke="#141414" stroke-width="2.5" stroke-linecap="round"></line>
+    <circle cx="430" cy="600" r="7" fill="#141414"></circle>
+  </svg>
+
+  <!-- Labels -->
+  <div style="position:absolute; top:44%; left:0; transform:translateY(-50%); width:1080px; height:760px; z-index:6;">
+    <div style="position:absolute; top:138px; left:450px; font-family:'Cormorant Garamond',serif; font-style:italic; font-size:46px; color:var(--ink);">
+      Une vitesse <span class="mark" style="--c:var(--fluo-pink);">béton</span>
+    </div>
+    <div style="position:absolute; top:248px; left:520px; font-family:'Cormorant Garamond',serif; font-style:italic; font-size:46px; color:var(--ink);">
+      Une promesse <span class="mark" style="--c:var(--fluo-green);">claire</span>
+    </div>
+    <div style="position:absolute; top:358px; left:560px; font-family:'Cormorant Garamond',serif; font-style:italic; font-size:46px; color:var(--ink);">
+      Une preuve <span class="mark" style="--c:var(--fluo-violet);">sociale</span>
+    </div>
+    <div style="position:absolute; top:468px; left:520px; font-family:'Cormorant Garamond',serif; font-style:italic; font-size:46px; color:var(--ink);">
+      Un design <span class="mark" style="--c:var(--fluo-cyan);">premium</span>
+    </div>
+    <div style="position:absolute; top:578px; left:450px; font-family:'Cormorant Garamond',serif; font-style:italic; font-size:46px; color:var(--ink);">
+      Une action <span class="mark" style="--c:var(--fluo-yellow);">évidente</span>
+    </div>
+  </div>
+
+  <div class="footer-nmf">
+    <div>NMF AGENCE WEB</div>
+    <div>BORDEAUX <span class="dot"></span> NÎMES</div>
+  </div>
+</div>
+
+
+<!-- ============================================
+     SLIDE 3 — 1. La vitesse
+     ============================================ -->
+<div class="slide on" style="background: rgb(245, 240, 230);">
+  <div class="paper-bg"></div>
+  <div class="grid-bg"></div>
+  <div class="paper-fibers"></div>
+  <div class="paper-noise"></div>
+
+  <img class="nmf-corner-logo" src="/assets/logo-nmf-symbol.png" alt="NMF">
+  <div class="slide-num">NMF · 03 / 08</div>
+
+  <div style="position:absolute; top:440px; left:90px; right:90px; z-index:5;">
+    <div style="font-family:'Cormorant Garamond',serif; font-style:italic; font-weight:700; font-size:72px; color:var(--ink); letter-spacing:-0.5px; margin-bottom:50px;">
+      <span class="mark full" style="--c:var(--fluo-pink); padding:0 14px;">1.&nbsp;Une vitesse béton</span>
+    </div>
+
+    <div style="font-family:'Cormorant Garamond',serif; font-weight:500; font-size:42px; line-height:1.45; color:var(--ink);">
+      Au-delà de
+      <span class="uline"><span>3&nbsp;secondes</span><svg viewBox="0 0 100 12" preserveAspectRatio="none"><path d="M2 7 Q 22 3, 48 5 T 98 7" stroke="#C84444" stroke-width="2.6" fill="none" stroke-linecap="round"></path><path d="M3 10 Q 30 8, 60 9 T 97 10" stroke="#C84444" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.55"></path></svg></span>
+      de chargement, plus d'un visiteur sur deux <span class="uline"><span>part avant même de voir ton offre</span><svg viewBox="0 0 100 12" preserveAspectRatio="none"><path d="M2 7 Q 28 4, 55 6 T 98 7" stroke="#2E8B6E" stroke-width="2.4" fill="none" stroke-linecap="round"></path></svg></span>.
+    </div>
+
+    <div style="font-family:'Cormorant Garamond',serif; font-weight:500; font-size:42px; line-height:1.45; color:var(--ink); margin-top:36px;">
+      Un site rapide, c'est <span class="uline"><span>+27% de conversion</span><svg viewBox="0 0 100 12" preserveAspectRatio="none"><path d="M2 7 Q 25 3, 52 5 T 98 7" stroke="#8A56D5" stroke-width="2.6" fill="none" stroke-linecap="round"></path><path d="M3 10 Q 32 8, 62 9 T 97 10" stroke="#8A56D5" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.55"></path></svg></span> en moyenne. Pas une option.
+    </div>
+  </div>
+
+  <div class="footer-nmf">
+    <div>NMF AGENCE WEB</div>
+    <div>03 <span class="dot"></span> 08</div>
+  </div>
+</div>
+
+
+<!-- ============================================
+     SLIDE 4 — 2. La promesse
+     ============================================ -->
+<div class="slide" style="background:#FAF7EE;">
+  <div class="paper-bg"></div>
+  <div class="grid-bg"></div>
+  <div class="paper-fibers"></div>
+  <div class="paper-noise"></div>
+
+  <img class="nmf-corner-logo" src="/assets/logo-nmf-symbol.png" alt="NMF">
+  <div class="slide-num">NMF · 04 / 08</div>
+
+  <div style="position:absolute; top:440px; left:90px; right:90px; z-index:5;">
+    <div style="font-family:'Cormorant Garamond',serif; font-style:italic; font-weight:700; font-size:72px; color:var(--ink); letter-spacing:-0.5px; margin-bottom:50px;">
+      <span class="mark full" style="--c:var(--fluo-green); padding:0 14px;">2.&nbsp;Une promesse claire</span>
+    </div>
+
+    <div style="font-family:'Cormorant Garamond',serif; font-weight:500; font-size:42px; line-height:1.45; color:var(--ink);">
+      En <span class="uline"><span>5 secondes</span><svg viewBox="0 0 100 12" preserveAspectRatio="none"><path d="M2 7 Q 22 3, 48 5 T 98 7" stroke="#D88240" stroke-width="2.6" fill="none" stroke-linecap="round"></path></svg></span>, ton visiteur doit comprendre <span class="uline"><span>ce que tu fais, pour qui, et pourquoi lui</span><svg viewBox="0 0 100 12" preserveAspectRatio="none"><path d="M2 7 Q 28 4, 55 6 T 98 7" stroke="#2E8B6E" stroke-width="2.4" fill="none" stroke-linecap="round"></path></svg></span>.
+    </div>
+
+    <div style="font-family:'Cormorant Garamond',serif; font-weight:500; font-size:42px; line-height:1.45; color:var(--ink); margin-top:36px;">
+      Un titre <span class="uline"><span>trop malin</span><svg viewBox="0 0 100 12" preserveAspectRatio="none"><path d="M2 7 Q 25 3, 52 5 T 98 7" stroke="#C84444" stroke-width="2.6" fill="none" stroke-linecap="round"></path></svg></span> = un visiteur perdu. La clarté l'emporte toujours sur l'effet de style.
+    </div>
+  </div>
+
+  <div class="footer-nmf">
+    <div>NMF AGENCE WEB</div>
+    <div>04 <span class="dot"></span> 08</div>
+  </div>
+</div>
+
+
+<!-- ============================================
+     SLIDE 5 — 3. La preuve sociale
+     ============================================ -->
+<div class="slide" style="background:#FAF7EE;">
+  <div class="paper-bg"></div>
+  <div class="grid-bg"></div>
+  <div class="paper-fibers"></div>
+  <div class="paper-noise"></div>
+
+  <img class="nmf-corner-logo" src="/assets/logo-nmf-symbol.png" alt="NMF">
+  <div class="slide-num">NMF · 05 / 08</div>
+
+  <div style="position:absolute; top:440px; left:90px; right:90px; z-index:5;">
+    <div style="font-family:'Cormorant Garamond',serif; font-style:italic; font-weight:700; font-size:72px; color:var(--ink); letter-spacing:-0.5px; margin-bottom:50px;">
+      <span class="mark full" style="--c:var(--fluo-violet); padding:0 14px;">3.&nbsp;Une preuve sociale</span>
+    </div>
+
+    <div style="font-family:'Cormorant Garamond',serif; font-weight:500; font-size:42px; line-height:1.45; color:var(--ink);">
+      <span class="uline"><span>Avis, logos, chiffres concrets</span><svg viewBox="0 0 100 12" preserveAspectRatio="none"><path d="M2 7 Q 25 3, 52 5 T 98 7" stroke="#D88240" stroke-width="2.6" fill="none" stroke-linecap="round"></path></svg></span> : sans preuve, ton visiteur reste un <span class="uline"><span>étranger qui doute</span><svg viewBox="0 0 100 12" preserveAspectRatio="none"><path d="M2 7 Q 25 4, 50 5 T 98 7" stroke="#5685B5" stroke-width="2.4" fill="none" stroke-linecap="round"></path></svg></span>.
+    </div>
+
+    <div style="font-family:'Cormorant Garamond',serif; font-weight:500; font-size:42px; line-height:1.45; color:var(--ink); margin-top:36px;">
+      Une vraie photo, un témoignage daté, un cas client —
+      <span class="uline"><span>tu fais sauter la barrière de confiance</span><svg viewBox="0 0 100 12" preserveAspectRatio="none"><path d="M2 7 Q 25 3, 52 5 T 98 7" stroke="#8A56D5" stroke-width="2.6" fill="none" stroke-linecap="round"></path><path d="M3 10 Q 32 8, 62 9 T 97 10" stroke="#8A56D5" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.55"></path></svg></span> en 2 lignes.
+    </div>
+  </div>
+
+  <div class="footer-nmf">
+    <div>NMF AGENCE WEB</div>
+    <div>05 <span class="dot"></span> 08</div>
+  </div>
+</div>
+
+
+<!-- ============================================
+     SLIDE 6 — 4. Le design premium
+     ============================================ -->
+<div class="slide" style="background:#FAF7EE;">
+  <div class="paper-bg"></div>
+  <div class="grid-bg"></div>
+  <div class="paper-fibers"></div>
+  <div class="paper-noise"></div>
+
+  <img class="nmf-corner-logo" src="/assets/logo-nmf-symbol.png" alt="NMF">
+  <div class="slide-num">NMF · 06 / 08</div>
+
+  <div style="position:absolute; top:440px; left:90px; right:90px; z-index:5;">
+    <div style="font-family:'Cormorant Garamond',serif; font-style:italic; font-weight:700; font-size:72px; color:var(--ink); letter-spacing:-0.5px; margin-bottom:50px;">
+      <span class="mark full" style="--c:var(--fluo-cyan); padding:0 14px;">4.&nbsp;Un design premium</span>
+    </div>
+
+    <div style="font-family:'Cormorant Garamond',serif; font-weight:500; font-size:42px; line-height:1.45; color:var(--ink);">
+      On juge un site en <span class="uline"><span>50 millisecondes</span><svg viewBox="0 0 100 12" preserveAspectRatio="none"><path d="M2 7 Q 22 3, 48 5 T 98 7" stroke="#C84444" stroke-width="2.6" fill="none" stroke-linecap="round"></path></svg></span>. Avant même de lire, on a déjà <span class="uline"><span>décidé si on te fait confiance</span><svg viewBox="0 0 100 12" preserveAspectRatio="none"><path d="M2 7 Q 25 4, 52 5 T 98 7" stroke="#5685B5" stroke-width="2.4" fill="none" stroke-linecap="round"></path></svg></span>.
+    </div>
+
+    <div style="font-family:'Cormorant Garamond',serif; font-weight:500; font-size:42px; line-height:1.45; color:var(--ink); margin-top:36px;">
+      Typo, espaces, photos pro : un design soigné = <span class="uline"><span>+75% de crédibilité perçue</span><svg viewBox="0 0 100 12" preserveAspectRatio="none"><path d="M2 7 Q 25 3, 52 5 T 98 7" stroke="#2E8B6E" stroke-width="2.6" fill="none" stroke-linecap="round"></path><path d="M3 10 Q 32 8, 62 9 T 97 10" stroke="#2E8B6E" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.55"></path></svg></span>.
+    </div>
+  </div>
+
+  <div class="footer-nmf">
+    <div>NMF AGENCE WEB</div>
+    <div>06 <span class="dot"></span> 08</div>
+  </div>
+</div>
+
+
+<!-- ============================================
+     SLIDE 7 — 5. L'action évidente
+     ============================================ -->
+<div class="slide" style="background:#FAF7EE;">
+  <div class="paper-bg"></div>
+  <div class="grid-bg"></div>
+  <div class="paper-fibers"></div>
+  <div class="paper-noise"></div>
+
+  <img class="nmf-corner-logo" src="/assets/logo-nmf-symbol.png" alt="NMF">
+  <div class="slide-num">NMF · 07 / 08</div>
+
+  <div style="position:absolute; top:440px; left:90px; right:90px; z-index:5;">
+    <div style="font-family:'Cormorant Garamond',serif; font-style:italic; font-weight:700; font-size:72px; color:var(--ink); letter-spacing:-0.5px; margin-bottom:50px;">
+      <span class="mark full" style="--c:var(--fluo-yellow); padding:0 14px;">5.&nbsp;Une action évidente</span>
+    </div>
+
+    <div style="font-family:'Cormorant Garamond',serif; font-weight:500; font-size:42px; line-height:1.45; color:var(--ink);">
+      <span class="uline"><span>Un seul CTA</span><svg viewBox="0 0 100 12" preserveAspectRatio="none"><path d="M2 7 Q 22 3, 48 5 T 98 7" stroke="#D88240" stroke-width="2.6" fill="none" stroke-linecap="round"></path></svg></span> visible dès le premier écran. Pas trois boutons qui <span class="uline"><span>se concurrencent</span><svg viewBox="0 0 100 12" preserveAspectRatio="none"><path d="M2 7 Q 25 4, 52 5 T 98 7" stroke="#C84444" stroke-width="2.4" fill="none" stroke-linecap="round"></path></svg></span>.
+    </div>
+
+    <div style="font-family:'Cormorant Garamond',serif; font-weight:500; font-size:42px; line-height:1.45; color:var(--ink); margin-top:36px;">
+      « Réserver », « Devis gratuit », « Découvrir » — un verbe, une promesse, <span class="uline"><span>aucun doute possible</span><svg viewBox="0 0 100 12" preserveAspectRatio="none"><path d="M2 7 Q 25 3, 52 5 T 98 7" stroke="#8A56D5" stroke-width="2.6" fill="none" stroke-linecap="round"></path><path d="M3 10 Q 32 8, 62 9 T 97 10" stroke="#8A56D5" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.55"></path></svg></span>.
+    </div>
+  </div>
+
+  <div class="footer-nmf">
+    <div>NMF AGENCE WEB</div>
+    <div>07 <span class="dot"></span> 08</div>
+  </div>
+</div>
+
+
+<!-- ============================================
+     SLIDE 8 — CTA FINALE · logo combiné centré + texte fin
+     ============================================ -->
+<div class="slide" style="background:#FAF7EE;">
+  <div class="paper-bg"></div>
+  <div class="paper-fibers"></div>
+  <div class="paper-noise"></div>
+
+  <img class="nmf-corner-logo" src="/assets/logo-nmf-symbol.png" alt="NMF">
+  <div class="slide-num">NMF · 08 / 08</div>
+
+  <!-- Logo NMF + "AGENCE WEB" combiné, centré pile au milieu de la slide -->
+  <div style="position:absolute; top:44%; left:0; right:0; transform:translateY(-50%); text-align:center; z-index:5;">
+    <img src="/assets/logo-nmf-agence-web.png" alt="NMF Agence Web" style="width:auto; max-width:520px; height:auto; max-height:380px; object-fit:contain;">
+
+    <!-- Texte de fin sous le logo -->
+    <div style="margin-top:50px; padding:0 90px; font-family:'Cormorant Garamond',serif; font-weight:500; font-size:46px; line-height:1.4; color:var(--ink);">
+      <span class="uline"><span>Enregistre ce post</span><svg viewBox="0 0 100 12" preserveAspectRatio="none"><path d="M2 7 Q 25 3, 52 5 T 98 7" stroke="#D88240" stroke-width="2.6" fill="none" stroke-linecap="round"></path></svg></span>
+      pour le ressortir<br>quand ton site coincera.
+    </div>
+
+    <div style="margin-top:32px; padding:0 90px; font-family:'Cormorant Garamond',serif; font-weight:500; font-size:40px; line-height:1.4; color:var(--ink);">
+      Et si tu veux qu'on en parle —<br>
+      <span class="uline"><span>DM @nmf.agence</span><svg viewBox="0 0 100 12" preserveAspectRatio="none"><path d="M2 7 Q 25 3, 52 5 T 98 7" stroke="#2E8B6E" stroke-width="2.8" fill="none" stroke-linecap="round"></path><path d="M3 10 Q 32 8, 62 9 T 97 10" stroke="#2E8B6E" stroke-width="2.2" fill="none" stroke-linecap="round" opacity="0.55"></path></svg></span>, on regarde.
+    </div>
+  </div>
+
+  <div class="footer-nmf">
+    <div>nmf-agence.com</div>
+    <div>BORDEAUX <span class="dot"></span> NÎMES</div>
+  </div>
+</div>
+
+</div>
+</div>
+
+<div class="nav">
+  <button class="nav-btn" onclick="prev();event.stopPropagation()">←</button>
+  <div class="dots" id="dots"><div class="dot-nav on"></div><div class="dot-nav"></div><div class="dot-nav"></div><div class="dot-nav"></div><div class="dot-nav"></div><div class="dot-nav"></div><div class="dot-nav"></div><div class="dot-nav"></div><div class="dot-nav on"></div><div class="dot-nav"></div><div class="dot-nav"></div><div class="dot-nav"></div><div class="dot-nav"></div><div class="dot-nav"></div><div class="dot-nav"></div><div class="dot-nav"></div></div>
+  <button class="nav-btn" onclick="next();event.stopPropagation()">→</button>
+</div>
+<div class="ctr" id="ctr">1 / 8</div>
+
+<section class="caption-block">
+  <header>
+    <span class="caption-tag">DESCRIPTION INSTAGRAM</span>
+    <button class="caption-copy" id="cpyBtn" onclick="copyCaption()">📋 Copier la description</button>
+  </header>
+  <pre class="caption-body" id="caption-text">Ton site est joli. Mais il vend ?
+
+Un site qui convertit, ce n'est pas une question de goût — c'est une mécanique. Voilà les 5 piliers qu'on travaille à chaque création.
+
+→ La vitesse : au-delà de 3s, la moitié de tes visiteurs part
+→ La promesse : en 5s, on doit comprendre ce que tu fais et pour qui
+→ La preuve : avis, logos, cas concrets — sans ça, on doute
+→ Le design : on te juge en 50ms, avant même de lire
+→ L'action : un seul CTA évident, pas un menu à options
+
+90% des sites qu'on refait pèchent sur au moins l'un de ces piliers. Souvent plusieurs.
+
+📌 Enregistre ce post pour le ressortir quand ton site coincera.
+
+DM @nmf.agence si tu veux qu'on regarde le tien — audit offert.
+
+⸻
+
+#siteinternet #siteweb #webdesign #conversion #marketingdigital #freelance #entrepreneur #agenceweb #bordeaux #nimes #seo #nmfagence</pre>
+</section>
+
+<script>
+const slides=document.querySelectorAll('.slide');
+const total=slides.length;
+const dotsEl=document.getElementById('dots');
+const ctrEl=document.getElementById('ctr');
+let cur=0;
+slides.forEach((_,i)=>{
+  const d=document.createElement('div');
+  d.className='dot-nav'+(i===0?' on':'');
+  d.onclick=e=>{e.stopPropagation();goTo(i)};
+  dotsEl.appendChild(d);
+});
+function goTo(n){
+  slides[cur].classList.remove('on');
+  dotsEl.children[cur].classList.remove('on');
+  cur=(n+total)%total;
+  slides[cur].classList.add('on');
+  dotsEl.children[cur].classList.add('on');
+  ctrEl.textContent=(cur+1)+' / '+total;
+}
+function prev(){goTo(cur-1);}
+function next(){goTo(cur+1);}
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight')next();
+  if(e.key==='ArrowLeft')prev();
+});
+
+function copyCaption(){
+  const txt=document.getElementById('caption-text').textContent;
+  navigator.clipboard.writeText(txt).then(()=>{
+    const b=document.getElementById('cpyBtn');
+    const old=b.textContent;
+    b.textContent='✓ Copié !';
+    b.classList.add('ok');
+    setTimeout(()=>{b.textContent=old;b.classList.remove('ok');},1800);
+  });
+}
+</script>
+
+<!-- Éditeur inline + export PNG (utilisés par /edit et /galerie) -->
+<script src="/assets/carousel-editor.js"></script>
+<script src="/assets/export-png.js"></script>
+
+
+<div style="display: flex; gap: 12px; align-items: center; margin-top: 16px; font-family: &quot;DM Sans&quot;, sans-serif;">
+      <button id="nmf-export-btn" style="background: rgb(123, 79, 224); border-width: medium; border-style: none; border-color: currentcolor; border-image: initial; color: white; padding: 11px 22px; border-radius: 8px; cursor: pointer; font-size: 13px; font-weight: 500; letter-spacing: 1px; text-transform: uppercase; font-family: inherit; transition: 0.2s; opacity: 1;">↓ Exporter PNG</button>
+      <span id="nmf-export-status" style="
+        font-size:12px;color:rgba(255,255,255,0.5);letter-spacing:1px;">✓ 1 slide exportée</span>
+    </div><div style="display: flex; gap: 12px; align-items: center; margin-top: 16px; font-family: &quot;DM Sans&quot;, sans-serif;">
+      <button id="nmf-export-btn" style="
+        background:#7B4FE0;border:none;color:white;
+        padding:11px 22px;border-radius:8px;cursor:pointer;
+        font-size:13px;font-weight:500;letter-spacing:1px;
+        text-transform:uppercase;font-family:inherit;
+        transition:all .2s;">↓ Exporter PNG</button>
+      <span id="nmf-export-status" style="
+        font-size:12px;color:rgba(255,255,255,0.5);letter-spacing:1px;"></span>
+    </div></body></html>

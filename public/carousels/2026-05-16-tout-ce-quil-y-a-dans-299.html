@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="fr" style=""><head>
+<meta charset="UTF-8">
+<title>Tout ce qu'il y a dans 299€. Tout. — NMF Agence</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=DM+Sans:wght@300;400;500;700&display=swap');
+
+:root {
+  --v:    #7B4FE0;
+  --vc:   #9B7FEB;
+  --vbg:  #EDE8F8;
+  --bg:   #F5F0E6;
+  --creme:#FAF7F2;
+  --dark: #1A1A1A;
+  --txt:  #1A1A1A;
+  --mut:  #6B6B6B;
+  --w:    1080px;
+  --h:    1350px;
+  --sc:   0.34;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  background:#111; min-height:100vh;
+  display:flex; flex-direction:column; align-items:center;
+  padding:32px 16px 80px; gap:20px;
+  font-family:'DM Sans',sans-serif;
+}
+
+.sc-wrap {
+  width:calc(var(--w)*var(--sc));
+  height:calc(var(--h)*var(--sc));
+  position:relative; overflow:hidden;
+  border-radius:10px;
+  box-shadow:0 12px 50px rgba(0,0,0,0.55);
+  cursor:pointer;
+}
+.sc-inner {
+  width:var(--w); height:var(--h);
+  transform:scale(var(--sc));
+  transform-origin:top left;
+  position:absolute; top:0; left:0;
+}
+.slide {
+  width:1080px; height:1350px;
+  position:absolute; top:0; left:0;
+  display:none; flex-direction:column;
+  font-family:'Cormorant Garamond','Georgia',serif;
+  overflow:hidden;
+}
+.slide.on { display:flex; }
+
+/* Numérotation top */
+.slide-num {
+  position:absolute; top:44px;
+  left:50%; transform:translateX(-50%);
+  font-size:14px; letter-spacing:3px;
+  font-family:'DM Sans',sans-serif;
+  color:var(--mut);
+}
+.dark .slide-num { color:rgba(255,255,255,0.42); }
+
+/* Numéro géant filigrane */
+.big-num {
+  position:absolute; right:60px; top:60px;
+  font-size:360px; line-height:1;
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic;
+  color:rgba(0,0,0,0.05);
+  pointer-events:none; user-select:none;
+}
+
+/* Label catégorie */
+.cat-label {
+  display:flex; align-items:center; gap:12px;
+  font-size:13px; letter-spacing:3px;
+  font-family:'DM Sans',sans-serif;
+  color:var(--v); text-transform:uppercase;
+  margin-bottom:28px;
+}
+.cat-dash {
+  display:inline-block; width:28px; height:2px;
+  background:var(--v);
+}
+
+/* Titre principal */
+.title-xl {
+  font-size:96px; font-weight:700;
+  line-height:1.04; color:var(--dark);
+  letter-spacing:-1.5px;
+}
+.dark .title-xl { color:#F0EDE8; }
+.title-italic { font-style:italic; font-weight:400; color:var(--v); }
+
+/* Séparateur violet sous titre */
+.title-sep {
+  width:48px; height:3px;
+  background:var(--v);
+  margin:32px 0 36px;
+}
+
+/* Corps texte */
+.body-text {
+  font-size:30px; line-height:1.65;
+  font-family:'DM Sans',sans-serif;
+  color:var(--dark); font-weight:300;
+}
+.dark .body-text { color:rgba(240,237,232,0.82); }
+.body-bold { font-weight:600; color:var(--dark); }
+.dark .body-bold { color:#F0EDE8; }
+
+/* Encadré EN VRAI */
+.en-vrai {
+  margin-top:44px;
+  padding:30px 34px;
+  background:var(--vbg);
+  border-left:3px solid var(--v);
+  border-radius:0 8px 8px 0;
+}
+.en-vrai-label {
+  font-size:12px; letter-spacing:3px;
+  font-family:'DM Sans',sans-serif;
+  color:var(--v); text-transform:uppercase;
+  margin-bottom:14px;
+}
+.en-vrai-text {
+  font-size:24px; font-style:italic;
+  line-height:1.65; color:var(--dark);
+  font-family:'Cormorant Garamond',serif;
+}
+
+/* Footer */
+.footer-nmf {
+  position:absolute;
+  bottom:0; left:0; right:0;
+  padding:22px 48px;
+  display:flex; align-items:center;
+  justify-content:space-between;
+  border-top:1px solid rgba(0,0,0,0.1);
+}
+.dark .footer-nmf { border-top:1px solid rgba(255,255,255,0.1); }
+.footer-left {
+  display:flex; align-items:center; gap:12px;
+  font-size:12px; letter-spacing:2px;
+  font-family:'DM Sans',sans-serif;
+  color:var(--mut); text-transform:uppercase;
+}
+.dark .footer-left { color:rgba(255,255,255,0.4); }
+.footer-right {
+  font-size:12px; letter-spacing:2px;
+  font-family:'DM Sans',sans-serif;
+  color:var(--mut); text-transform:uppercase;
+}
+.dark .footer-right { color:rgba(255,255,255,0.4); }
+
+/* Logo NMF cercle */
+.logo-nmf {
+  width:32px; height:32px;
+  border-radius:50%;
+  border:1.5px solid var(--mut);
+  display:flex; align-items:center; justify-content:center;
+  font-size:12px; font-weight:700; color:var(--mut);
+  font-family:'DM Sans',sans-serif;
+}
+.dark .logo-nmf { border-color:rgba(255,255,255,0.4); color:rgba(255,255,255,0.55); }
+
+/* Liste check items */
+.check-row {
+  display:flex; align-items:flex-start; gap:18px;
+  padding:18px 0;
+  border-bottom:1px solid rgba(26,26,26,0.08);
+}
+.check-row:last-child { border-bottom:none; }
+.check-icon {
+  width:32px; height:32px; border-radius:50%;
+  background:var(--v); color:white;
+  display:flex; align-items:center; justify-content:center;
+  flex-shrink:0; font-family:'DM Sans',sans-serif;
+  font-size:16px; font-weight:700;
+  margin-top:4px;
+}
+.check-content { flex:1; }
+.check-title {
+  font-size:24px; font-weight:600; color:var(--dark);
+  font-family:'Cormorant Garamond',serif;
+  line-height:1.25; margin-bottom:4px;
+}
+.check-desc {
+  font-size:16px; color:var(--mut);
+  font-family:'DM Sans',sans-serif; line-height:1.5;
+  font-weight:300;
+}
+
+/* Navigation */
+.nav { display:flex; align-items:center; gap:14px; margin-top:6px; }
+.nav-btn {
+  background:rgba(255,255,255,0.08);
+  border:1px solid rgba(255,255,255,0.15);
+  color:rgba(255,255,255,0.75);
+  padding:9px 20px; border-radius:6px;
+  cursor:pointer; font-size:13px;
+  font-family:'DM Sans',sans-serif;
+  transition:all .18s;
+}
+.nav-btn:hover { background:rgba(123,79,224,0.3); border-color:rgba(123,79,224,0.5); color:#fff; }
+.dots { display:flex; gap:6px; }
+.dot {
+  width:7px; height:7px; border-radius:50%;
+  background:rgba(255,255,255,0.22); cursor:pointer;
+  transition:all .2s;
+}
+.dot.on { background:var(--v); width:22px; border-radius:4px; }
+.ctr { font-size:11px; color:rgba(255,255,255,0.32); font-family:'DM Sans',sans-serif; letter-spacing:2px; }
+
+/* Logo NMF en haut à gauche de chaque slide */
+.nmf-corner-logo {
+  position: absolute;
+  top: 40px; left: 40px;
+  width: 44px; height: 44px;
+  object-fit: contain;
+  z-index: 10;
+  pointer-events: none;
+}
+
+/* Caption block */
+.caption-block {
+  width:calc(var(--w)*var(--sc));
+  margin-top:24px;
+  background:var(--vbg);
+  border:1px solid rgba(123,79,224,0.25);
+  border-radius:10px;
+  overflow:hidden;
+  font-family:'DM Sans',sans-serif;
+}
+.caption-block header {
+  display:flex; justify-content:space-between; align-items:center;
+  padding:14px 18px;
+  background:rgba(123,79,224,0.06);
+  border-bottom:1px solid rgba(123,79,224,0.18);
+}
+.caption-tag {
+  font-size:11px; letter-spacing:3px; color:var(--v); text-transform:uppercase; font-weight:500;
+}
+.caption-copy {
+  background:var(--v); color:#fff; border:none;
+  padding:7px 14px; border-radius:6px;
+  font-size:12px; font-family:'DM Sans',sans-serif;
+  cursor:pointer; transition:all .18s; letter-spacing:0.5px;
+}
+.caption-copy:hover { background:#6238CC; }
+.caption-copy.ok { background:#2D7A3D; }
+.caption-body {
+  padding:18px 20px;
+  font-size:14px; line-height:1.65;
+  white-space:pre-wrap; word-break:break-word;
+  color:var(--dark); font-family:'DM Sans',sans-serif;
+  max-height:480px; overflow-y:auto;
+}
+</style>
+<link rel="stylesheet" data-nmf-font="Cormorant Garamond" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,700&amp;display=swap"><link rel="stylesheet" data-nmf-font="DM Sans" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,700&amp;display=swap"></head>
+<body style="overflow: hidden;">
+
+<div class="sc-wrap" onclick="next()" style="cursor: default;">
+  <div class="sc-inner" id="si">
+
+    <!-- ─────────── SLIDE 1 · COVER ÉDITORIAL CLAIR ─────────── -->
+    <div class="slide dark-slide" style="background: linear-gradient(140deg, rgb(14, 14, 14) 0%, rgb(26, 26, 26) 100%); justify-content: center;">
+      <img class="nmf-corner-logo" src="/assets/logo-nmf-symbol.png" alt="NMF">
+
+      <!-- Orb décoratif -->
+      <div style="position:absolute;top:-80px;right:-80px;width:520px;height:520px;
+        background:radial-gradient(circle,rgba(155,127,235,0.20) 0%,transparent 65%);
+        pointer-events:none;"></div>
+      <div style="position:absolute;bottom:-100px;left:-100px;width:480px;height:480px;
+        background:radial-gradient(circle,rgba(155,127,235,0.12) 0%,transparent 60%);
+        pointer-events:none;"></div>
+
+      <div style="position: absolute; top: 62px; left: 50%; transform: translateX(-50%); font-size: 20px; letter-spacing: 4px; color: var(--mut); font-family: &quot;DM Sans&quot;, sans-serif; white-space: nowrap;" data-lt-tmp-id="lt-986707" spellcheck="false" data-gramm="false">
+        <span style="color: rgb(255, 255, 255);">— TRANSPARENCE TARIFAIRE · NMF —
+      </span></div>
+
+      <div style="padding:0 80px;text-align:center;margin-top:60px;">
+        <div style="font-size: 159.34px; font-weight: 700; line-height: 1.04; color: rgb(255, 255, 255); letter-spacing: -3.37585px; font-family: &quot;Cormorant Garamond&quot;, serif; padding: 0px; left: 11.194px; top: -110.075px; z-index: 0;" data-lt-tmp-id="lt-635202" spellcheck="false" data-gramm="false"><span style="font-weight: 100;"><span style="color: rgb(255, 255, 255); font-size: 198.394px; letter-spacing: -4.20326px; padding: 0px;" class="">Il y a quoi<br>
+          dans un site</span></span><div><span style="font-weight: 100;"><span style="color: rgb(255, 255, 255); font-size: 198.394px; letter-spacing: -4.20326px; padding: 0px;" class="">à&nbsp;<span style="font-style:italic;color:var(--v)">299€ <span style="color: rgb(215, 201, 244);">?</span></span></span><br>
+          <span style="font-size:140px;font-style:italic;color:var(--dark)"></span></span><span style="color: rgb(155, 127, 235);"><span style="font-weight: 100;"><span style="font-size:140px;font-style:italic;color:var(--dark)"></span></span></span><span style="background-image: linear-gradient(135deg, rgb(42, 15, 92) 0%, rgb(123, 79, 224) 100%); background-clip: text; -webkit-text-fill-color: transparent; color: transparent;"><span style="color: rgb(155, 127, 235);"><span style="font-weight: 100;"><span style="font-size: 140px; font-style: italic; color: transparent; background-image: linear-gradient(135deg, rgb(42, 15, 92) 0%, rgb(123, 79, 224) 100%); background-clip: text; -webkit-text-fill-color: transparent;"><span style="color: rgb(123, 79, 224);"><span style="color: rgb(217, 119, 6);"></span></span></span></span></span></span><span style="background-image: linear-gradient(90deg, rgb(123, 79, 224) 0%, rgb(201, 162, 74) 100%); background-clip: text; -webkit-text-fill-color: transparent; color: transparent;"><span style="background-image: linear-gradient(135deg, rgb(42, 15, 92) 0%, rgb(123, 79, 224) 100%); background-clip: text; -webkit-text-fill-color: transparent; color: transparent;"><span style="color: rgb(155, 127, 235);"><span style="font-weight: 100;"><span style="font-size: 140px; font-style: italic; color: transparent; background-image: linear-gradient(135deg, rgb(42, 15, 92) 0%, rgb(123, 79, 224) 100%); background-clip: text; -webkit-text-fill-color: transparent;"><span style="color: rgb(123, 79, 224);"><span style="color: transparent; background-image: linear-gradient(90deg, rgb(123, 79, 224) 0%, rgb(201, 162, 74) 100%); background-clip: text; -webkit-text-fill-color: transparent; text-decoration-line: underline; font-size: 174.314px; letter-spacing: -4.20326px; padding: 0px;" class="">Tout.</span></span></span></span><span style="font-size:140px;font-style:italic;color:var(--dark)"></span>
+        </span></span></span></div></div>
+        <div style="margin-top:48px;font-size:24px;color:var(--mut);
+          font-family:'DM Sans',sans-serif;line-height:1.6;font-weight:300;">
+          On ouvre la boîte. Sans filtre, sans ligne floue.<br>
+          Voilà ce qu'on livre. Pour 299€.
+        </div>
+      </div>
+
+      <div style="position:absolute;bottom:120px;left:50%;transform:translateX(-50%);
+        display:inline-block;padding:14px 38px;border:1.5px solid var(--v);
+        border-radius:100px;font-size:13px;letter-spacing:3px;
+        color:var(--v);font-family:'DM Sans',sans-serif;">
+        SWIPE — DÉCOMPOSE
+      </div>
+
+      <div class="footer-nmf">
+        <div class="footer-left"><div class="logo-nmf">N</div><span>NMF Agence</span></div>
+        <div class="footer-right">@nmf.agence · 01/04</div>
+      </div>
+    </div>
+
+    <!-- ─────────── SLIDE 2 · LA LISTE DÉCOMPOSÉE ─────────── -->
+    <div class="slide" style="background:linear-gradient(180deg,#F0E8F5 0%,#F5F0E6 35%,#FAF7F2 100%); padding:90px 70px 130px;">
+      <img class="nmf-corner-logo" src="/assets/logo-nmf-symbol.png" alt="NMF">
+
+      <div style="position:absolute;top:0;left:0;right:0;height:300px;
+        background:linear-gradient(180deg,rgba(155,127,235,0.22) 0%,transparent 100%);
+        pointer-events:none;"></div>
+      <div style="position:absolute;bottom:0;right:0;width:380px;height:380px;
+        background:radial-gradient(circle,rgba(123,79,224,0.10) 0%,transparent 65%);
+        pointer-events:none;"></div>
+
+      <div class="slide-num">• NMF · 02/04 •</div>
+
+      <div style="position:relative;margin-top:80px;">
+        <div class="cat-label" style="margin-bottom:18px;"><span class="cat-dash"></span>CE QUI EST INCLUS</div>
+        <div class="title-xl" style="font-size: 90px; margin-bottom: 36px; font-weight: 100; font-family: &quot;Cormorant Garamond&quot;, &quot;Cormorant Garamond&quot;, &quot;DM Sans&quot;, system-ui, sans-serif; line-height: 1.05; letter-spacing: -1px; font-style: normal;">
+          Sept choses,<br>pas une <span class="title-italic">option</span>.
+        </div>
+
+        <div style="background:white;border-radius:14px;padding:14px 36px 14px;box-shadow:0 2px 22px rgba(0,0,0,0.05);">
+          <div class="check-row">
+            <div class="check-icon">✓</div>
+            <div class="check-content">
+              <div class="check-title" style="font-size: 29.9629px; letter-spacing: 0px; padding: 0px;">Design custom — pas un template</div>
+              <div class="check-desc" style="">Maquette pensée pour ton métier, ta clientèle, ton offre.</div>
+            </div>
+          </div>
+          <div class="check-row">
+            <div class="check-icon">✓</div>
+            <div class="check-content">
+              <div class="check-title" style="font-size: 29px;">Hébergement + nom de domaine</div>
+              <div class="check-desc">Serveur français, configuration, monitoring.</div>
+            </div>
+          </div>
+          <div class="check-row">
+            <div class="check-icon">✓</div>
+            <div class="check-content">
+              <div class="check-title" style="font-size: 29px;">SSL &amp; sécurité de base</div>
+              <div class="check-desc">HTTPS, anti-spam formulaires, backups quotidiens.</div>
+            </div>
+          </div>
+          <div class="check-row">
+            <div class="check-icon">✓</div>
+            <div class="check-content">
+              <div class="check-title" style="font-size: 29px;">SEO technique de base</div>
+              <div class="check-desc">Balises, sitemap, Google Search Console branché.</div>
+            </div>
+          </div>
+          <div class="check-row">
+            <div class="check-icon">✓</div>
+            <div class="check-content">
+              <div class="check-title" style="font-size: 29px;">100% responsive — mobile first</div>
+              <div class="check-desc">Tablette, téléphone, retina. Pas un pixel de travers.</div>
+            </div>
+          </div>
+          <div class="check-row">
+            <div class="check-icon">✓</div>
+            <div class="check-content">
+              <div class="check-title" style="font-size: 29px;">Formulaire de contact + RGPD</div>
+              <div class="check-desc">Connecté à ton email, mentions légales et CGU offertes.</div>
+            </div>
+          </div>
+          <div class="check-row">
+            <div class="check-icon">✓</div>
+            <div class="check-content">
+              <div class="check-title" style="font-size: 29px;">Maintenance — 29€/mois</div>
+              <div class="check-desc">Mises à jour, sauvegardes, corrections. Tu n'y touches plus.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-nmf">
+        <div class="footer-left"><div class="logo-nmf">N</div><span>NMF Agence</span></div>
+        <div class="footer-right">BORDEAUX · NÎMES</div>
+      </div>
+    </div>
+
+    <!-- ─────────── SLIDE 3 · LE PUNCH "PAS CHER ≠ MAUVAIS" ─────────── -->
+    <div class="slide" style="background:linear-gradient(155deg,#FAF7F2 0%,#F5F0E6 50%,#EDE8F8 100%); padding:110px 80px 130px;">
+      <img class="nmf-corner-logo" src="/assets/logo-nmf-symbol.png" alt="NMF">
+
+      <div style="position:absolute;top:0;left:0;width:560px;height:560px;
+        background:radial-gradient(circle at 0% 0%,rgba(155,127,235,0.18) 0%,transparent 60%);
+        pointer-events:none;"></div>
+      <div style="position:absolute;bottom:0;right:0;width:460px;height:460px;
+        background:radial-gradient(circle at 100% 100%,rgba(123,79,224,0.14) 0%,transparent 60%);
+        pointer-events:none;"></div>
+
+      <div class="slide-num">• NMF · 03/04 •</div>
+      <div class="big-num">=</div>
+
+      <div style="margin-top:90px;">
+        <div class="cat-label"><span class="cat-dash"></span>LE PRÉJUGÉ</div>
+
+        <div class="title-xl" style="font-size: 90px; font-family: &quot;Cormorant Garamond&quot;, &quot;Cormorant Garamond&quot;, &quot;DM Sans&quot;, system-ui, sans-serif; line-height: 1.05; letter-spacing: -1px; font-weight: 700; font-style: normal;">
+          <span style="text-decoration:line-through;opacity:0.45">Pas cher&nbsp;</span><span style="color: var(--v);">=</span> mauvaise<br>
+          qualité.
+        </div>
+
+        <div class="title-sep"></div>
+
+        <div class="body-text" style="font-size: 38.5903px; letter-spacing: 0px; padding: 0px;">
+          <span class="body-bold">Non.</span> Pas cher = méthode pensée pour les TPE.
+        </div>
+        <div class="body-text" style="margin-top: 24px; font-size: 37.3036px; letter-spacing: 0px; padding: 0px;">
+          Process, design system, automatisations. C'est ce qui<br>
+          permet de livrer un vrai site sans facturer 3000€.
+        </div>
+
+        <div class="en-vrai">
+          <div class="en-vrai-label" style="font-size: 15.4361px; letter-spacing: 3.85903px; padding: 0px;">EN VRAI</div>
+          <div class="en-vrai-text" style="font-size: 30.8723px; letter-spacing: 0px; padding: 0px;">
+            Les agences à 3000€ font du sur-mesure pour Renault.
+            Nous, on fait du sur-mesure pour toi.
+            Avec une méthode pensée pour ton budget.
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-nmf">
+        <div class="footer-left"><div class="logo-nmf">N</div><span>NMF Agence</span></div>
+        <div class="footer-right">nmf-agence.com</div>
+      </div>
+    </div>
+
+    <!-- ─────────── SLIDE 4 · CTA FINAL ─────────── -->
+    <div class="slide on" style="background:linear-gradient(140deg,#FAF7F2 0%,#F5F0E6 40%,#EDE8F8 100%); padding:80px 64px 130px;">
+      <img class="nmf-corner-logo" src="/assets/logo-nmf-symbol.png" alt="NMF">
+
+      <div style="position:absolute;top:0;right:0;width:520px;height:520px;
+        background:radial-gradient(circle,rgba(155,127,235,0.28) 0%,transparent 70%);
+        pointer-events:none;"></div>
+      <div style="position:absolute;bottom:-60px;left:-60px;width:420px;height:420px;
+        background:radial-gradient(circle,rgba(123,79,224,0.15) 0%,transparent 65%);
+        pointer-events:none;"></div>
+
+      <div style="position:absolute;top:44px;right:64px;font-size:11px;letter-spacing:3px;
+        color:var(--mut);font-family:'DM Sans',sans-serif;">FIN · 04/04</div>
+
+      <div style="margin-top:80px;position:relative;">
+        <div class="cat-label"><span>→</span> ON DÉMARRE</div>
+        <div class="title-xl" style="font-size: 90px; margin-bottom: 36px; font-family: &quot;Cormorant Garamond&quot;, &quot;Cormorant Garamond&quot;, &quot;DM Sans&quot;, system-ui, sans-serif; line-height: 1.05; letter-spacing: -1px; font-weight: 700; font-style: normal;">
+          Bloque ton<br>
+          <span class="title-italic">créneau</span>.
+        </div>
+
+        <!-- Offre principale -->
+        <div style="background:white;border-radius:14px;padding:36px 38px;margin-bottom:18px;
+          box-shadow:0 2px 24px rgba(0,0,0,0.06);">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+            <div style="font-style: italic; font-size: 28px; color: var(--v); font-family: &quot;Cormorant Garamond&quot;, &quot;Cormorant Garamond&quot;, &quot;DM Sans&quot;, system-ui, sans-serif; line-height: 1.6; font-weight: 400;">Site Vitrine</div>
+            <div style="background:var(--v);color:white;padding:6px 16px;border-radius:4px;
+              font-size:11px;letter-spacing:2px;font-family:'DM Sans',sans-serif;">CLÉ EN MAIN</div>
+          </div>
+          <div style="font-size: 62px; font-style: italic; color: var(--v); font-family: &quot;Cormorant Garamond&quot;, serif; line-height: 1;">
+            299 € <span style="font-size:26px;color:var(--mut)">+ 29 €/mois</span>
+          </div>
+          <div style="font-size:12px;letter-spacing:2px;color:var(--mut);
+            font-family:'DM Sans',sans-serif;margin-top:10px;">
+            DESIGN · HÉBERGEMENT · MAINTENANCE · ZÉRO SURPRISE
+          </div>
+        </div>
+
+        <!-- Bandeau OK -->
+        <div style="background:var(--v);border-radius:14px;padding:30px 36px;margin-bottom:30px;
+          color:white;text-align:center;">
+          <div style="font-size:13px;letter-spacing:4px;text-transform:uppercase;
+            font-family:'DM Sans',sans-serif;opacity:0.75;margin-bottom:10px;">
+            Démarrer cette semaine
+          </div>
+          <div style="font-size: 38px; font-style: italic; font-family: &quot;Cormorant Garamond&quot;, serif; line-height: 1.2;">
+            Contact us.<br>
+            pour bloquer ton créneau.
+          </div>
+        </div>
+
+        <div style="text-align:center;">
+          <div style="font-size:12px;letter-spacing:3px;color:var(--mut);
+            font-family:'DM Sans',sans-serif;margin-bottom:10px;">→ OU EN DM</div>
+          <div style="font-size: 52px; font-style: italic; color: var(--v); font-family: &quot;Cormorant Garamond&quot;, serif;">@nmfagence</div>
+        </div>
+      </div>
+
+      <div class="footer-nmf">
+        <div class="footer-left">nmf-agence.com</div>
+        <div class="footer-right">BORDEAUX · NÎMES</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="nav">
+  <button class="nav-btn" onclick="prev();event.stopPropagation()">←</button>
+  <div class="dots" id="dots"><div class="dot on"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot on"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot on"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
+  <button class="nav-btn" onclick="next();event.stopPropagation()">→</button>
+</div>
+<div class="ctr" id="ctr">1 / 4</div>
+
+<section class="caption-block">
+  <header>
+    <span class="caption-tag">DESCRIPTION INSTAGRAM</span>
+    <button class="caption-copy" id="copyBtn" onclick="copyCaption()">📋 Copier la description</button>
+  </header>
+  <pre class="caption-body" id="caption-text">Tout ce qu'il y a dans 299€. Tout.
+
+On ouvre la boîte. Voilà ce que tu reçois pour le prix d'un repas mensuel — et pourquoi ce n'est ni une promo, ni une concession.
+
+→ Design custom pensé pour ton métier
+→ Hébergement français + nom de domaine
+→ SSL, sécurité, backups quotidiens
+→ SEO technique de base + Search Console
+→ Responsive mobile-first
+→ Formulaire de contact + RGPD
+→ Maintenance 29€/mois — tu n'y touches plus
+
+Pas cher ≠ mauvaise qualité. Pas cher = méthode pensée pour les TPE et les indépendants. Process, design system, automatisations — c'est ça qui permet de livrer du sérieux sans facturer 3000€.
+
+📌 Sauvegarde ce post pour ton prochain projet web.
+
+Démarre maintenant — commentez « OK » pour bloquer ton créneau de création. Ou en DM @nmf.agence.
+
+⸻
+
+#siteinternet #creationsiteweb #agencewebbordeaux #agencewebnimes #webdesignfrance #freelancefrance #tpepme #entrepreneurfrancais #siteweb299 #webaccessible #nmfagence #devisgratuit</pre>
+</section>
+
+<script>
+let cur=0;
+const slides=document.querySelectorAll('.slide');
+const total=slides.length;
+const dotsEl=document.getElementById('dots');
+const ctrEl=document.getElementById('ctr');
+slides.forEach((_,i)=>{
+  const d=document.createElement('div');
+  d.className='dot'+(i===0?' on':'');
+  d.onclick=e=>{e.stopPropagation();goTo(i)};
+  dotsEl.appendChild(d);
+});
+function goTo(n){
+  slides[cur].classList.remove('on');
+  dotsEl.children[cur].classList.remove('on');
+  cur=(n+total)%total;
+  slides[cur].classList.add('on');
+  dotsEl.children[cur].classList.add('on');
+  ctrEl.textContent=(cur+1)+' / '+total;
+}
+function prev(){goTo(cur-1);}
+function next(){goTo(cur+1);}
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight')next();
+  if(e.key==='ArrowLeft')prev();
+});
+slides[0].classList.add('on');
+ctrEl.textContent='1 / '+total;
+
+function copyCaption(){
+  const txt=document.getElementById('caption-text').textContent;
+  navigator.clipboard.writeText(txt).then(()=>{
+    const b=document.getElementById('copyBtn');
+    const old=b.textContent;
+    b.textContent='✓ Copiée';
+    b.classList.add('ok');
+    setTimeout(()=>{ b.textContent=old; b.classList.remove('ok'); },1800);
+  });
+}
+</script>
+
+<script src="/assets/carousel-editor.js"></script>
+<script src="/assets/export-png.js"></script>
+
+
+<div style="display: flex; gap: 12px; align-items: center; margin-top: 16px; font-family: &quot;DM Sans&quot;, sans-serif;">
+      <button id="nmf-export-btn" style="
+        background:#7B4FE0;border:none;color:white;
+        padding:11px 22px;border-radius:8px;cursor:pointer;
+        font-size:13px;font-weight:500;letter-spacing:1px;
+        text-transform:uppercase;font-family:inherit;
+        transition:all .2s;">↓ Exporter PNG</button>
+      <span id="nmf-export-status" style="
+        font-size:12px;color:rgba(255,255,255,0.5);letter-spacing:1px;"></span>
+    </div><div style="display: flex; gap: 12px; align-items: center; margin-top: 16px; font-family: &quot;DM Sans&quot;, sans-serif;">
+      <button id="nmf-export-btn" style="
+        background:#7B4FE0;border:none;color:white;
+        padding:11px 22px;border-radius:8px;cursor:pointer;
+        font-size:13px;font-weight:500;letter-spacing:1px;
+        text-transform:uppercase;font-family:inherit;
+        transition:all .2s;">↓ Exporter PNG</button>
+      <span id="nmf-export-status" style="
+        font-size:12px;color:rgba(255,255,255,0.5);letter-spacing:1px;"></span>
+    </div><lt-toolbar data-lt-adjust-appearance="true" data-lt-force-appearance="light" style="display: none;"><lt-div class="lt-toolbar__wrapper lt-toolbar__wrapper--hide"><lt-div class="lt-toolbar__status-icon lt-toolbar__status-icon--has-no-errors"><lt-span class="lt-icon__tooltip lt-icon__tooltip--top-right"></lt-span></lt-div><lt-div class="lt-toolbar__premium-icon-dot"></lt-div></lt-div></lt-toolbar><lt-toolbar data-lt-adjust-appearance="true" data-lt-force-appearance="light" style="display: none;"><lt-div class="lt-toolbar__wrapper" style="left: 959px; position: absolute !important; top: 496px !important; bottom: auto !important; z-index: auto; opacity: 1 !important; pointer-events: all !important;"><lt-div class="lt-toolbar__extras"><lt-span class="lt-toolbar__disable-icon"><lt-comp-icon class="lt-icon--disable lt-icon--clickable" data-lt-prevent-focus="true"><lt-span class="lt-icon__icon lt-icon__disable"></lt-span></lt-comp-icon></lt-span><lt-div class="lt-toolbar__divider"></lt-div><lt-div class="lt-toolbar__premium-icon"></lt-div><lt-span class="lt-toolbar__rephrasing-icon"><lt-comp-icon class="lt-icon--ai-tools lt-icon--clickable" data-lt-prevent-focus="true"><lt-span class="lt-icon__icon lt-icon__ai-tools"></lt-span></lt-comp-icon></lt-span><lt-span class="lt-toolbar__rephrasing-icon lt-toolbar__rephrasing-icon--disabled lt-toolbar__rephrasing-icon--hidden"><lt-comp-icon class="lt-icon--ai-tools lt-icon--clickable" data-lt-prevent-focus="true"><lt-span class="lt-icon__icon lt-icon__ai-tools"></lt-span></lt-comp-icon></lt-span></lt-div><lt-div class="lt-toolbar__status-icon lt-toolbar__status-icon--has-errors lt-toolbar__status-icon--has-1-errors"><lt-span class="lt-icon__tooltip lt-icon__tooltip--top-right"></lt-span></lt-div><lt-div class="lt-toolbar__premium-icon-dot"></lt-div></lt-div></lt-toolbar><div style="display: flex; gap: 12px; align-items: center; margin-top: 16px; font-family: &quot;DM Sans&quot;, sans-serif;">
+      <button id="nmf-export-btn" style="
+        background:#7B4FE0;border:none;color:white;
+        padding:11px 22px;border-radius:8px;cursor:pointer;
+        font-size:13px;font-weight:500;letter-spacing:1px;
+        text-transform:uppercase;font-family:inherit;
+        transition:all .2s;">↓ Exporter PNG</button>
+      <span id="nmf-export-status" style="
+        font-size:12px;color:rgba(255,255,255,0.5);letter-spacing:1px;"></span>
+    </div></body></html>

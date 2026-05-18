@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="fr" style=""><head>
+<meta charset="UTF-8">
+<title>Wix vs WordPress vs sur-mesure — NMF Agence</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=DM+Sans:wght@300;400;500;700&display=swap');
+
+:root {
+  --v:    #7B4FE0;
+  --vc:   #9B7FEB;
+  --vbg:  #EDE8F8;
+  --bg:   #F5F0E6;
+  --creme:#FAF7F2;
+  --dark: #1A1A1A;
+  --txt:  #1A1A1A;
+  --mut:  #6B6B6B;
+  --ok:   #2A8C7E;
+  --warn: #D97706;
+  --ko:   #C73E5C;
+  --w:    1080px;
+  --h:    1350px;
+  --sc:   0.34;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body { background:#111; display:flex; flex-direction:column; align-items:center; padding:24px 12px; gap:16px; font-family:'DM Sans',sans-serif; min-height:100vh; }
+
+.sc-wrap { width:calc(var(--w)*var(--sc)); height:calc(var(--h)*var(--sc)); position:relative; overflow:hidden; border-radius:8px; box-shadow:0 8px 40px rgba(0,0,0,0.5); cursor:pointer; }
+.sc-inner { width:var(--w); height:var(--h); transform:scale(var(--sc)); transform-origin:top left; position:absolute; top:0; left:0; }
+.slide { width:1080px; height:1350px; position:absolute; top:0; left:0; display:none; flex-direction:column; font-family:'Cormorant Garamond','Georgia',serif; overflow:hidden; }
+.slide.on { display:flex; }
+
+.bk { position:absolute; width:28px; height:28px; border-color:rgba(26,26,26,0.25); border-style:solid; }
+.bk-tl { top:36px; left:36px; border-width:2px 0 0 2px; }
+.bk-tr { top:36px; right:36px; border-width:2px 2px 0 0; }
+.bk-bl { bottom:36px; left:36px; border-width:0 0 2px 2px; }
+.bk-br { bottom:36px; right:36px; border-width:0 2px 2px 0; }
+.dark-slide .bk { border-color:rgba(255,255,255,0.2); }
+
+.slide-num { position:absolute; top:44px; left:50%; transform:translateX(-50%); font-size:14px; letter-spacing:3px; font-family:'DM Sans',sans-serif; color:var(--mut); }
+.dark-slide .slide-num { color:rgba(255,255,255,0.4); }
+
+.cat-label { display:flex; align-items:center; gap:10px; font-size:13px; letter-spacing:3px; font-family:'DM Sans',sans-serif; color:var(--v); text-transform:uppercase; margin-bottom:28px; font-weight:500; }
+.cat-dash { display:inline-block; width:28px; height:2px; background:var(--v); }
+
+.title-xl { font-size:90px; font-weight:700; line-height:1.05; color:var(--dark); letter-spacing:-1px; }
+.title-italic { font-style:italic; font-weight:400; color:var(--v); }
+.title-sep { width:44px; height:3px; background:var(--v); margin:28px 0 36px; }
+
+.footer-nmf { position:absolute; bottom:0; left:0; right:0; padding:20px 44px; display:flex; align-items:center; justify-content:space-between; border-top:1px solid rgba(0,0,0,0.1); }
+.dark-slide .footer-nmf { border-top:1px solid rgba(255,255,255,0.1); }
+.footer-left { display:flex; align-items:center; gap:12px; font-size:12px; letter-spacing:2px; font-family:'DM Sans',sans-serif; color:var(--mut); text-transform:uppercase; }
+.dark-slide .footer-left { color:rgba(255,255,255,0.45); }
+.footer-right { font-size:12px; letter-spacing:2px; font-family:'DM Sans',sans-serif; color:var(--mut); text-transform:uppercase; }
+.dark-slide .footer-right { color:rgba(255,255,255,0.45); }
+
+.logo-nmf { width:32px; height:32px; border-radius:50%; border:1.5px solid var(--mut); display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:700; color:var(--mut); font-family:'DM Sans',sans-serif; }
+.dark-slide .logo-nmf { border-color:rgba(255,255,255,0.45); color:rgba(255,255,255,0.55); }
+
+.en-vrai { margin-top:40px; padding:28px 32px; background:var(--vbg); border-left:3px solid var(--v); border-radius:0 8px 8px 0; }
+.en-vrai-label { font-size:12px; letter-spacing:3px; font-family:'DM Sans',sans-serif; color:var(--v); text-transform:uppercase; margin-bottom:12px; font-weight:500; }
+.en-vrai-text { font-size:22px; font-style:italic; line-height:1.6; color:var(--dark); font-family:'Cormorant Garamond',serif; }
+
+.nav { display:flex; align-items:center; gap:12px; }
+.nav-btn { background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.15); color:rgba(255,255,255,0.7); padding:9px 20px; border-radius:6px; cursor:pointer; font-size:13px; font-family:'DM Sans',sans-serif; transition:all .18s; }
+.nav-btn:hover { background:rgba(123,79,224,0.3); border-color:rgba(123,79,224,0.5); }
+.dots { display:flex; gap:5px; }
+.dot { width:6px; height:6px; border-radius:50%; background:rgba(255,255,255,0.2); cursor:pointer; transition:all .2s; }
+.dot.on { background:var(--v); width:20px; border-radius:3px; }
+.ctr { font-size:11px; color:rgba(255,255,255,0.3); font-family:'DM Sans',sans-serif; }
+
+.nmf-corner-logo { position:absolute; top:40px; left:40px; width:44px; height:44px; object-fit:contain; z-index:10; pointer-events:none; }
+.caption-block { width:calc(var(--w) * var(--sc)); background:#fff; border:1px solid rgba(123,79,224,0.25); border-radius:10px; padding:18px 22px; margin-top:8px; }
+.caption-block header { display:flex; align-items:center; justify-content:space-between; margin-bottom:14px; gap:10px; }
+.caption-tag { font-family:'DM Sans',sans-serif; font-size:11px; letter-spacing:3px; text-transform:uppercase; color:var(--v); font-weight:500; }
+.caption-copy { background:var(--v); color:#fff; border:none; padding:8px 14px; border-radius:6px; cursor:pointer; font-family:'DM Sans',sans-serif; font-size:12px; letter-spacing:1px; transition:background .15s; }
+.caption-copy:hover { background:#5a35b8; }
+.caption-copy.ok { background:#2A8C7E; }
+.caption-body { font-family:'DM Sans',sans-serif; font-size:14px; line-height:1.65; color:var(--dark); white-space:pre-wrap; word-wrap:break-word; background:var(--creme); padding:14px 16px; border-radius:6px; }
+</style>
+<link rel="stylesheet" data-nmf-font="Archivo Black" href="https://fonts.googleapis.com/css2?family=Archivo+Black:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,700&amp;display=swap"><link rel="stylesheet" data-nmf-font="Anton" href="https://fonts.googleapis.com/css2?family=Anton:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,700&amp;display=swap"><link rel="stylesheet" data-nmf-font="Outfit" href="https://fonts.googleapis.com/css2?family=Outfit:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,700&amp;display=swap"><link rel="stylesheet" data-nmf-font="Cormorant Garamond" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,700&amp;display=swap"><script src="https://cdn.jsdelivr.net/npm/html-to-image@1.11.13/dist/html-to-image.js"></script><link rel="stylesheet" data-nmf-font="Cormorant Garamond" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,700&amp;display=swap"></head>
+<body style="overflow: hidden;" class="">
+<div class="sc-wrap" onclick="next()" style="cursor: default;">
+  <div class="sc-inner" id="si" style="">
+
+    <!-- SLIDE 1 : COVER (SOMBRE) -->
+    <div class="slide dark-slide on" style="background:#1A1A1A; justify-content:center; align-items:center; text-align:center;">
+      <img class="nmf-corner-logo" src="/assets/logo-nmf-symbol.png" alt="NMF">
+
+      <div style="position: absolute; top: 78.1343px; left: 523.881px; transform: translateX(-50%); font-size: 20px; letter-spacing: 4px; color: transparent; font-family: &quot;DM Sans&quot;, sans-serif; white-space: nowrap; background-image: linear-gradient(135deg, rgb(123, 79, 224) 0%, rgb(155, 127, 235) 100%); background-clip: text; -webkit-text-fill-color: transparent;">
+        <span style="color: transparent; background-image: linear-gradient(135deg, rgb(123, 79, 224) 0%, rgb(155, 127, 235) 100%); background-clip: text; -webkit-text-fill-color: transparent;">— COMPARATIF · ÉDITION 2026 —
+      </span></div>
+
+      <div style="padding:0 80px;">
+        <div style="font-size: 217.998px; font-weight: 700; line-height: 1; color: rgb(240, 237, 232); font-family: &quot;Cormorant Garamond&quot;, &quot;Cormorant Garamond&quot;, &quot;DM Sans&quot;, system-ui, sans-serif; letter-spacing: -3.6333px; padding: 0px;"><span style="font-weight: normal;">
+          Wix</span>.<br><span style="font-weight: normal;">WordPress.<br></span><span style="font-style: italic; color: var(--v); font-weight: normal;"></span><span style="background-image: linear-gradient(135deg, rgb(123, 79, 224) 0%, rgb(244, 114, 182) 50%, rgb(155, 127, 235) 100%); background-clip: text; -webkit-text-fill-color: transparent; color: transparent;"><span style="font-style: italic; color: transparent; font-weight: normal; background-image: linear-gradient(135deg, rgb(123, 79, 224) 0%, rgb(244, 114, 182) 50%, rgb(155, 127, 235) 100%); background-clip: text; -webkit-text-fill-color: transparent;"></span></span><span style="background-image: linear-gradient(rgb(123, 39, 64) 0%, rgb(123, 79, 224) 100%); background-clip: text; -webkit-text-fill-color: transparent; color: transparent;"><span style="background-image: linear-gradient(135deg, rgb(123, 79, 224) 0%, rgb(244, 114, 182) 50%, rgb(155, 127, 235) 100%); background-clip: text; -webkit-text-fill-color: transparent; color: transparent;"><span style="font-style: italic; color: transparent; font-weight: normal; background-image: linear-gradient(rgb(123, 39, 64) 0%, rgb(123, 79, 224) 100%); background-clip: text; -webkit-text-fill-color: transparent;"></span></span></span><span style="background-image: radial-gradient(circle at 30% 30%, rgb(155, 127, 235) 0%, rgb(123, 79, 224) 35%, rgb(26, 26, 26) 100%); background-clip: text; -webkit-text-fill-color: transparent; color: transparent;"><span style="background-image: linear-gradient(rgb(123, 39, 64) 0%, rgb(123, 79, 224) 100%); background-clip: text; -webkit-text-fill-color: transparent; color: transparent;"><span style="background-image: linear-gradient(135deg, rgb(123, 79, 224) 0%, rgb(244, 114, 182) 50%, rgb(155, 127, 235) 100%); background-clip: text; -webkit-text-fill-color: transparent; color: transparent;"><span style="font-style: italic; color: transparent; font-weight: normal; background-image: radial-gradient(circle at 30% 30%, rgb(155, 127, 235) 0%, rgb(123, 79, 224) 35%, rgb(26, 26, 26) 100%); background-clip: text; -webkit-text-fill-color: transparent;"></span></span></span></span><span style="background-image: linear-gradient(135deg, rgb(181, 160, 234) 0%, rgb(123, 79, 224) 50%, rgb(78, 58, 179) 100%); background-clip: text; -webkit-text-fill-color: transparent; color: transparent;"><span style="background-image: radial-gradient(circle at 30% 30%, rgb(155, 127, 235) 0%, rgb(123, 79, 224) 35%, rgb(26, 26, 26) 100%); background-clip: text; -webkit-text-fill-color: transparent; color: transparent;"><span style="background-image: linear-gradient(rgb(123, 39, 64) 0%, rgb(123, 79, 224) 100%); background-clip: text; -webkit-text-fill-color: transparent; color: transparent;"><span style="background-image: linear-gradient(135deg, rgb(123, 79, 224) 0%, rgb(244, 114, 182) 50%, rgb(155, 127, 235) 100%); background-clip: text; -webkit-text-fill-color: transparent; color: transparent;"><span style="font-style: italic; color: transparent; font-weight: normal; background-image: linear-gradient(135deg, rgb(181, 160, 234) 0%, rgb(123, 79, 224) 50%, rgb(78, 58, 179) 100%); background-clip: text; -webkit-text-fill-color: transparent;"></span></span></span></span></span><span style="background-image: linear-gradient(90deg, rgb(123, 79, 224) 0%, rgb(201, 162, 74) 100%); background-clip: text; -webkit-text-fill-color: transparent; color: transparent;"><span style="background-image: linear-gradient(135deg, rgb(181, 160, 234) 0%, rgb(123, 79, 224) 50%, rgb(78, 58, 179) 100%); background-clip: text; -webkit-text-fill-color: transparent; color: transparent;"><span style="background-image: radial-gradient(circle at 30% 30%, rgb(155, 127, 235) 0%, rgb(123, 79, 224) 35%, rgb(26, 26, 26) 100%); background-clip: text; -webkit-text-fill-color: transparent; color: transparent;"><span style="background-image: linear-gradient(rgb(123, 39, 64) 0%, rgb(123, 79, 224) 100%); background-clip: text; -webkit-text-fill-color: transparent; color: transparent;"><span style="background-image: linear-gradient(135deg, rgb(123, 79, 224) 0%, rgb(244, 114, 182) 50%, rgb(155, 127, 235) 100%); background-clip: text; -webkit-text-fill-color: transparent; color: transparent;"><span style="font-style: italic; color: transparent; font-weight: normal; background-image: linear-gradient(90deg, rgb(123, 79, 224) 0%, rgb(201, 162, 74) 100%); background-clip: text; -webkit-text-fill-color: transparent;">Sur-mesure.</span>
+        </span></span></span></span></span></div>
+        <div style="margin-top: 48px; font-size: 24px; line-height: 1.6; color: rgba(240, 237, 232, 0.55); font-family: &quot;DM Sans&quot;, sans-serif; max-width: 760px; margin-left: auto; margin-right: auto;">
+          On compare honnêtement.<br>Aucun parti pris déguisé.
+        </div>
+        <div style="margin-top:64px;display:inline-block;padding:16px 40px;border:1.5px solid rgba(255,255,255,0.25);border-radius:100px;font-size:15px;letter-spacing:3px;color:rgba(255,255,255,0.6);font-family:'DM Sans',sans-serif;">
+          → SWIPE
+        </div>
+      </div>
+
+      <div class="footer-nmf">
+        <div class="footer-left"><div class="logo-nmf">N</div><span>NMF AGENCE WEB</span></div>
+        <div class="footer-right">@nmf.agence</div>
+      </div>
+    </div>
+
+    <!-- SLIDE 2 : TABLEAU COMPARATIF -->
+    <div class="slide" style="background:var(--bg); padding:78px 50px 110px;">
+      <img class="nmf-corner-logo" src="/assets/logo-nmf-symbol.png" alt="NMF">
+      <div class="slide-num">• NMF · 02/04 •</div>
+
+      <div style="margin-top:60px;">
+        <div class="cat-label" style="margin-left:20px;"><span class="cat-dash"></span>LE TABLEAU</div>
+        <div class="title-xl" style="font-size: 90px; line-height: 1.05; margin: 0px 20px 30px; font-family: &quot;Cormorant Garamond&quot;, &quot;Cormorant Garamond&quot;, &quot;DM Sans&quot;, system-ui, sans-serif; letter-spacing: -1px; font-weight: 700; font-style: normal;">
+          Sans détour.<br>Sans <span class="title-italic">marketing.</span>
+        </div>
+
+        <!-- Table -->
+        <div style="background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 4px 24px rgba(0,0,0,0.06);">
+
+          <!-- Headers -->
+          <div style="display:grid;grid-template-columns:140px 1fr 1fr 1fr;background:var(--dark);color:#F0EDE8;font-family:'DM Sans',sans-serif;font-size:13px;letter-spacing:2px;text-transform:uppercase;font-weight:500;">
+            <div style="padding:18px 16px;"></div>
+            <div style="padding: 33.3189px 29.6168px; border-left: 1px solid rgba(255, 255, 255, 0.1); text-align: center; font-size: 24.0636px; letter-spacing: 3.7021px;" class="">WIX</div>
+            <div style="padding: 33.3189px 29.6168px; border-left: 1px solid rgba(255, 255, 255, 0.1); text-align: center; font-size: 24.0636px; letter-spacing: 3.7021px;" class="">WORDPRESS</div>
+            <div style="padding: 33.3189px 29.6168px; border-left: 1px solid rgba(255, 255, 255, 0.1); text-align: center; background: rgba(123, 79, 224, 0.18); font-size: 24.0636px; letter-spacing: 3.7021px;" class="">SUR-MESURE</div>
+          </div>
+
+          <!-- Row : Prix -->
+          <div style="display:grid;grid-template-columns:140px 1fr 1fr 1fr;border-bottom:1px solid rgba(0,0,0,0.06);">
+            <div style="padding: 19.5141px 17.3459px; font-size: 14px; letter-spacing: 2.16824px; color: var(--v); font-family: &quot;DM Sans&quot;, sans-serif; text-transform: uppercase; font-weight: 500; display: flex; align-items: center; left: 24.2537px; top: 1.86567px;" class=""><span style="font-weight: 700;">Prix départ</span></div>
+            <div style="padding:18px 16px;text-align:center;border-left:1px solid rgba(0,0,0,0.06);font-family:'DM Sans',sans-serif;">
+              <div style="font-size: 28px; color: var(--ok); font-weight: 700; letter-spacing: 0px; padding: 0px;" class="">~ 15 €/mois</div>
+              <div style="font-size: 22.2126px; color: var(--mut); margin-top: 4px; letter-spacing: 0px; padding: 0px;" class="">à vie</div>
+            </div>
+            <div style="padding:18px 16px;text-align:center;border-left:1px solid rgba(0,0,0,0.06);font-family:'DM Sans',sans-serif;">
+              <div style="font-size: 28px; color: var(--warn); font-weight: 700; letter-spacing: 0px; padding: 0px;" class="">300–2000 €</div>
+              <div style="font-size: 22.2126px; color: var(--mut); margin-top: 4px; letter-spacing: 0px; padding: 0px;" class="">+ hébergement</div>
+            </div>
+            <div style="padding:18px 16px;text-align:center;border-left:1px solid rgba(0,0,0,0.06);background:rgba(123,79,224,0.05);font-family:'DM Sans',sans-serif;">
+              <div style="font-size: 28px; color: var(--v); font-weight: 700; letter-spacing: 0px; padding: 0px;" class="">299–2000 €</div>
+              <div style="font-size: 22.2126px; color: var(--mut); margin-top: 4px; letter-spacing: 0px; padding: 0px;" class="">+ maintenance</div>
+            </div>
+          </div>
+
+          <!-- Row : Contrôle -->
+          <div style="display:grid;grid-template-columns:140px 1fr 1fr 1fr;border-bottom:1px solid rgba(0,0,0,0.06);">
+            <div style="padding: 24.0143px 21.346px; font-size: 14px; letter-spacing: 2.66826px; color: var(--v); font-family: &quot;DM Sans&quot;, sans-serif; text-transform: uppercase; font-weight: 500; display: flex; align-items: center;" class=""><span style="font-weight: bold;">Contrôle</span></div>
+            <div style="padding:18px 16px;text-align:center;border-left:1px solid rgba(0,0,0,0.06);font-family:'DM Sans',sans-serif;">
+              <div style="font-size: 28px; color: var(--ko); font-weight: 700; letter-spacing: 0px; padding: 0px;" class="">✗</div>
+              <div style="font-size: 24.0636px; color: var(--mut); margin-top: 4px; line-height: 1.4; letter-spacing: 0px; padding: 0px;" class="">Plateforme propriétaire</div>
+            </div>
+            <div style="padding:18px 16px;text-align:center;border-left:1px solid rgba(0,0,0,0.06);font-family:'DM Sans',sans-serif;">
+              <div style="font-size: 28px; color: var(--warn); font-weight: 700; letter-spacing: 0px; padding: 0px;" class="">~</div>
+              <div style="font-size: 24.0636px; color: var(--mut); margin-top: 4px; line-height: 1.4; letter-spacing: 0px; padding: 0px;" class="">Bridé par les thèmes / plugins</div>
+            </div>
+            <div style="padding:18px 16px;text-align:center;border-left:1px solid rgba(0,0,0,0.06);background:rgba(123,79,224,0.05);font-family:'DM Sans',sans-serif;">
+              <div style="font-size: 28px; color: var(--ok); font-weight: 700; letter-spacing: 0px; padding: 0px;" class="">✓</div>
+              <div style="font-size: 24.0636px; color: var(--mut); margin-top: 4px; line-height: 1.4; letter-spacing: 0px; padding: 0px;" class="">Total. Tout est sur-mesure</div>
+            </div>
+          </div>
+
+          <!-- Row : Vitesse -->
+          <div style="display:grid;grid-template-columns:140px 1fr 1fr 1fr;border-bottom:1px solid rgba(0,0,0,0.06);">
+            <div style="padding: 33.3189px 29.6168px; font-size: 14px; letter-spacing: 3.7021px; color: var(--v); font-family: &quot;DM Sans&quot;, sans-serif; text-transform: uppercase; font-weight: 500; display: flex; align-items: center; left: -11.9904px; top: 4.79616px;" class=""><span style="font-weight: bold;">Vitesse</span></div>
+            <div style="padding:18px 16px;text-align:center;border-left:1px solid rgba(0,0,0,0.06);font-family:'DM Sans',sans-serif;">
+              <div style="font-size: 28px; color: var(--warn); font-weight: 700; letter-spacing: 0px; padding: 0px;" class="">Moyenne</div>
+              <div style="font-size: 24.0636px; color: var(--mut); margin-top: 4px; line-height: 1.4; letter-spacing: 0px; padding: 0px;" class="">2–4 sec</div>
+            </div>
+            <div style="padding:18px 16px;text-align:center;border-left:1px solid rgba(0,0,0,0.06);font-family:'DM Sans',sans-serif;">
+              <div style="font-size: 28px; color: var(--ko); font-weight: 700; letter-spacing: 0px; padding: 0px;" class="">Variable</div>
+              <div style="font-size: 24.0636px; color: var(--mut); margin-top: 4px; line-height: 1.4; letter-spacing: 0px; padding: 0px;" class="">Selon plugins / hébergeur</div>
+            </div>
+            <div style="padding:18px 16px;text-align:center;border-left:1px solid rgba(0,0,0,0.06);background:rgba(123,79,224,0.05);font-family:'DM Sans',sans-serif;">
+              <div style="font-size: 28px; color: var(--ok); font-weight: 700; letter-spacing: 0px; padding: 0px;" class="">&lt; 1 sec</div>
+              <div style="font-size: 24.0636px; color: var(--mut); margin-top: 4px; line-height: 1.4; letter-spacing: 0px; padding: 0px;" class="">Optimisée à la main</div>
+            </div>
+          </div>
+
+          <!-- Row : Propriété données -->
+          <div style="display:grid;grid-template-columns:140px 1fr 1fr 1fr;border-bottom:1px solid rgba(0,0,0,0.06);">
+            <div style="padding: 33.3189px 29.6168px; font-size: 14px; letter-spacing: 3.7021px; color: var(--v); font-family: &quot;DM Sans&quot;, sans-serif; text-transform: uppercase; font-weight: 500; display: flex; align-items: center; left: -23.9808px; top: 2.39808px;" class=""><span style="font-weight: bold;">Propriété</span></div>
+            <div style="padding:18px 16px;text-align:center;border-left:1px solid rgba(0,0,0,0.06);font-family:'DM Sans',sans-serif;">
+              <div style="font-size: 28px; color: var(--ko); font-weight: 700; letter-spacing: 0px; padding: 0px;" class="">✗</div>
+              <div style="font-size: 24.0636px; color: var(--mut); margin-top: 4px; line-height: 1.4; letter-spacing: 0px; padding: 0px;" class="">Locataire à vie</div>
+            </div>
+            <div style="padding:18px 16px;text-align:center;border-left:1px solid rgba(0,0,0,0.06);font-family:'DM Sans',sans-serif;">
+              <div style="font-size: 28px; color: var(--ok); font-weight: 700; letter-spacing: 0px; padding: 0px;" class="">✓</div>
+              <div style="font-size: 24.0636px; color: var(--mut); margin-top: 4px; line-height: 1.4; letter-spacing: 0px; padding: 0px;" class="">Tu héberges ton site</div>
+            </div>
+            <div style="padding:18px 16px;text-align:center;border-left:1px solid rgba(0,0,0,0.06);background:rgba(123,79,224,0.05);font-family:'DM Sans',sans-serif;">
+              <div style="font-size: 28px; color: var(--ok); font-weight: 700; letter-spacing: 0px; padding: 0px;" class="">✓</div>
+              <div style="font-size: 24.0636px; color: var(--mut); margin-top: 4px; line-height: 1.4; letter-spacing: 0px; padding: 0px;" class="">Le code t'appartient</div>
+            </div>
+          </div>
+
+          <!-- Row : Évolutivité -->
+          <div style="display:grid;grid-template-columns:140px 1fr 1fr 1fr;">
+            <div style="padding: 33.3189px 29.6168px; font-size: 14px; letter-spacing: 3.7021px; color: var(--v); font-family: &quot;DM Sans&quot;, sans-serif; text-transform: uppercase; font-weight: 500; display: flex; align-items: center;" class=""><span style="font-weight: bold;">Évolutif</span></div>
+            <div style="padding:18px 16px;text-align:center;border-left:1px solid rgba(0,0,0,0.06);font-family:'DM Sans',sans-serif;">
+              <div style="font-size: 28px; color: var(--ko); font-weight: 700; letter-spacing: 0px; padding: 0px;" class="">Plafond bas</div>
+              <div style="font-size: 24.0636px; color: var(--mut); margin-top: 4px; line-height: 1.4; letter-spacing: 0px; padding: 0px;" class="">Migration douloureuse</div>
+            </div>
+            <div style="padding:18px 16px;text-align:center;border-left:1px solid rgba(0,0,0,0.06);font-family:'DM Sans',sans-serif;">
+              <div style="font-size: 28px; color: var(--ok); font-weight: 700; letter-spacing: 0px; padding: 0px;" class="">Élevé</div>
+              <div style="font-size: 24.0636px; color: var(--mut); margin-top: 4px; line-height: 1.4; letter-spacing: 0px; padding: 0px;" class="">Mais maintenance lourde</div>
+            </div>
+            <div style="padding:18px 16px;text-align:center;border-left:1px solid rgba(0,0,0,0.06);background:rgba(123,79,224,0.05);font-family:'DM Sans',sans-serif;">
+              <div style="font-size: 28px; color: var(--ok); font-weight: 700; letter-spacing: 0px; padding: 0px;" class="">Infini</div>
+              <div style="font-size: 24.0636px; color: var(--mut); margin-top: 4px; line-height: 1.4; letter-spacing: 0px; padding: 0px;" class="">Conçu pour scaler</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="footer-nmf">
+        <div class="footer-left"><div class="logo-nmf">N</div><span>NMF AGENCE</span></div>
+        <div class="footer-right">BORDEAUX · NÎMES</div>
+      </div>
+    </div>
+
+    <!-- SLIDE 3 : QUAND CHAQUE SOLUTION A DU SENS -->
+    <div class="slide" style="background:var(--bg); padding:100px 70px 120px;">
+      <img class="nmf-corner-logo" src="/assets/logo-nmf-symbol.png" alt="NMF">
+      <div class="slide-num">• NMF · 03/04 •</div>
+
+      <div style="margin-top:70px;">
+        <div class="cat-label"><span class="cat-dash"></span>HONNÊTEMENT</div>
+        <div class="title-xl" style="font-size: 90px; font-family: &quot;Cormorant Garamond&quot;, &quot;Cormorant Garamond&quot;, &quot;DM Sans&quot;, system-ui, sans-serif; line-height: 1.05; letter-spacing: -1px; font-weight: 700; font-style: normal;">
+          Chacune a son<br><span class="title-italic">moment.</span>
+        </div>
+        <div class="title-sep"></div>
+
+        <div style="display:flex;flex-direction:column;gap:18px;">
+
+          <div style="padding:28px 32px;background:#fff;border-radius:12px;border-left:4px solid var(--mut);">
+            <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px;">
+              <div style="font-size: 42.3325px; color: var(--dark); font-family: &quot;Cormorant Garamond&quot;, serif; font-weight: 700; letter-spacing: 0px; padding: 0px;" class="">Wix</div>
+              <div style="font-size: 15.5219px; letter-spacing: 2.82217px; color: var(--mut); font-family: &quot;DM Sans&quot;, sans-serif; padding: 0px;" class="">SI TU VEUX :</div>
+            </div>
+            <div style="font-size: 26.8106px; line-height: 1.55; color: var(--dark); font-family: &quot;DM Sans&quot;, sans-serif; letter-spacing: 0px; padding: 0px;" class="">
+              Tester une idée en 1 weekend. Site temporaire, événementiel, ou portfolio de loisir. <strong>Pas de prétention business sérieux.</strong>
+            </div>
+          </div>
+
+          <div style="padding:28px 32px;background:#fff;border-radius:12px;border-left:4px solid var(--mut);">
+            <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px;">
+              <div style="font-size: 42.3325px; color: var(--dark); font-family: &quot;Cormorant Garamond&quot;, serif; font-weight: 700; letter-spacing: 0px; padding: 0px;" class="">WordPress</div>
+              <div style="font-size: 15.5219px; letter-spacing: 2.82217px; color: var(--mut); font-family: &quot;DM Sans&quot;, sans-serif; padding: 0px;" class="">SI TU AS :</div>
+            </div>
+            <div style="font-size: 26.8106px; line-height: 1.55; color: var(--dark); font-family: &quot;DM Sans&quot;, sans-serif; letter-spacing: 0px; padding: 0px;" class="">
+              Un blog très publié, une équipe édito, ou un budget plugins. <strong>Quelqu'un qui maintient.</strong> Sinon ça finit en bug à 2 h du matin.
+            </div>
+          </div>
+
+          <div style="padding:28px 32px;background:var(--vbg);border-radius:12px;border-left:4px solid var(--v);">
+            <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px;">
+              <div style="font-size: 42.3325px; color: var(--v); font-family: &quot;Cormorant Garamond&quot;, serif; font-weight: 700; font-style: italic; letter-spacing: 0px; padding: 0px;" class="">Sur-mesure</div>
+              <div style="font-size: 15.5219px; letter-spacing: 2.82217px; color: var(--v); font-family: &quot;DM Sans&quot;, sans-serif; font-weight: 500; padding: 0px;" class="">SI TU CONSTRUIS :</div>
+            </div>
+            <div style="font-size: 26.8106px; line-height: 1.55; color: var(--dark); font-family: &quot;DM Sans&quot;, sans-serif; letter-spacing: 0px; padding: 0px;" class="">
+              Un business qui doit durer. Une marque pro qui veut se démarquer. <strong>Un actif qui t'appartient et qui charge en moins d'une seconde.</strong>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="footer-nmf">
+        <div class="footer-left"><div class="logo-nmf">N</div><span>NMF AGENCE</span></div>
+        <div class="footer-right">BORDEAUX · NÎMES</div>
+      </div>
+    </div>
+
+    <!-- SLIDE 4 : CTA SAUVEGARDEZ -->
+    <div class="slide" style="background:var(--creme); padding:80px 64px 120px;">
+      <img class="nmf-corner-logo" src="/assets/logo-nmf-symbol.png" alt="NMF">
+
+      <div style="position:absolute;top:0;right:0;width:460px;height:460px;background:radial-gradient(circle,rgba(155,127,235,0.22) 0%,transparent 70%);pointer-events:none;"></div>
+
+      <div style="position:absolute;top:44px;right:64px;font-size:11px;letter-spacing:3px;color:var(--mut);font-family:'DM Sans',sans-serif;">FIN / 04</div>
+
+      <div style="margin-top:90px;position:relative;text-align:center;">
+        <div style="display:inline-flex;align-items:center;gap:10px;margin-bottom:28px;font-size:13px;letter-spacing:3px;color:var(--v);font-family:'DM Sans',sans-serif;font-weight:500;">
+          <span style="display:inline-block;width:28px;height:2px;background:var(--v);"></span>
+          GARDEZ CE COMPARATIF
+        </div>
+
+        <div class="title-xl" style="font-size: 120px; line-height: 1.02; margin-bottom: 32px; font-family: &quot;Cormorant Garamond&quot;, &quot;Cormorant Garamond&quot;, &quot;DM Sans&quot;, system-ui, sans-serif; letter-spacing: -2px; font-weight: 700; font-style: normal;">
+          Sauvegardez<br><span class="title-italic">ce comparatif.</span>
+        </div>
+
+        <div style="font-size:24px;line-height:1.6;color:var(--mut);font-family:'DM Sans',sans-serif;max-width:760px;margin:0 auto 56px;">
+          Ressortez-le quand on essaiera de<br>vous vendre une plateforme miracle.
+        </div>
+
+        <div style="background:#fff;border-radius:14px;padding:40px 48px;margin:0 auto 32px;max-width:780px;box-shadow:0 4px 28px rgba(0,0,0,0.06);">
+          <div style="font-size:12px;letter-spacing:3px;color:var(--mut);font-family:'DM Sans',sans-serif;margin-bottom:14px;font-weight:500;">VOUS HÉSITEZ ENCORE ?</div>
+          <div style="font-size:30px;color:var(--dark);font-family:'Cormorant Garamond',serif;margin-bottom:24px;line-height:1.4;">
+            On audite gratuitement votre <em style="color:var(--v)">situation</em><br>et on vous dit ce qui colle.
+          </div>
+          <div style="display:flex;align-items:center;justify-content:center;gap:32px;flex-wrap:wrap;">
+            <div style="font-size:48px;font-style:italic;color:var(--v);font-family:'Cormorant Garamond',serif;">@nmf.agence</div>
+            <div style="font-size:18px;color:var(--mut);font-family:'DM Sans',sans-serif;">ou DM directement.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-nmf">
+        <div class="footer-left"><div class="logo-nmf">N</div><span>nmf-agence.com</span></div>
+        <div class="footer-right" style="position: relative;">BORDEAUX · NÎMES</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="nav">
+  <button class="nav-btn" onclick="prev();event.stopPropagation()">←</button>
+  <div class="dots" id="dots"><div class="dot on"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot on"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
+  <button class="nav-btn" onclick="next();event.stopPropagation()">→</button>
+</div>
+<div class="ctr" id="ctr">1 / 4</div>
+
+<section class="caption-block">
+  <header>
+    <span class="caption-tag">DESCRIPTION INSTAGRAM</span>
+    <button class="caption-copy" id="copy-btn" onclick="copyCaption()">📋 Copier la description</button>
+  </header>
+  <pre class="caption-body" id="caption-text">Wix, WordPress, sur-mesure : on compare sans parti pris déguisé.
+
+Le tableau honnête que personne ne vous fait — et surtout : quand chaque solution a vraiment du sens.
+
+→ Wix : pour tester une idée le temps d'un weekend ou un site événementiel
+→ WordPress : pour les blogs très publiés ou si vous avez quelqu'un qui maintient
+→ Sur-mesure : pour un business qui doit durer, charger en moins d'une seconde et vous appartenir vraiment
+
+La vraie question n'est pas « quel outil ? » mais « combien de temps voulez-vous y rester ? ». Un site sur-mesure se construit en 4 à 6 semaines, mais il vous suit pendant 10 ans sans rentes mensuelles à un éditeur.
+
+📌 Sauvegardez ce comparatif pour la prochaine fois qu'on vous vendra une plateforme miracle.
+
+Pas sûr de votre situation ? On audite gratuitement votre cas et on vous dit honnêtement ce qui colle. DM ouvert sur @nmf.agence.
+
+⸻
+
+#agenceweb #sitewebpro #creationsite #agencewebfrance #freelancebordeaux #digitalbordeaux #webagency #webbordeaux #artisanconnecte #sitevitrine299 #tpefrance #nmfagence</pre>
+</section>
+
+<script>
+let cur=0;
+const slides=document.querySelectorAll('.slide');
+const total=slides.length;
+const dotsEl=document.getElementById('dots');
+const ctrEl=document.getElementById('ctr');
+slides.forEach((_,i)=>{
+  const d=document.createElement('div');
+  d.className='dot'+(i===0?' on':'');
+  d.onclick=e=>{e.stopPropagation();goTo(i)};
+  dotsEl.appendChild(d);
+});
+function goTo(n){
+  slides[cur].classList.remove('on');
+  dotsEl.children[cur].classList.remove('on');
+  cur=(n+total)%total;
+  slides[cur].classList.add('on');
+  dotsEl.children[cur].classList.add('on');
+  ctrEl.textContent=(cur+1)+' / '+total;
+}
+function prev(){goTo(cur-1);}
+function next(){goTo(cur+1);}
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight')next();
+  if(e.key==='ArrowLeft')prev();
+});
+slides[0].classList.add('on');
+ctrEl.textContent='1 / '+total;
+
+function copyCaption(){
+  const txt=document.getElementById('caption-text').textContent;
+  navigator.clipboard.writeText(txt).then(()=>{
+    const btn=document.getElementById('copy-btn');
+    const orig=btn.textContent;
+    btn.textContent='✓ Copié !';
+    btn.classList.add('ok');
+    setTimeout(()=>{btn.textContent=orig;btn.classList.remove('ok');},1800);
+  });
+}
+</script>
+
+<script src="/assets/carousel-editor.js"></script>
+<script src="/assets/export-png.js"></script>
+
+
+<div style="display: flex; gap: 12px; align-items: center; margin-top: 16px; font-family: &quot;DM Sans&quot;, sans-serif;">
+      <button id="nmf-export-btn" style="background: rgb(123, 79, 224); border-width: medium; border-style: none; border-color: currentcolor; border-image: initial; color: white; padding: 11px 22px; border-radius: 8px; cursor: pointer; font-size: 13px; font-weight: 500; letter-spacing: 1px; text-transform: uppercase; font-family: inherit; transition: 0.2s; opacity: 1;">↓ Exporter PNG</button>
+      <span id="nmf-export-status" style="
+        font-size:12px;color:rgba(255,255,255,0.5);letter-spacing:1px;">✓ 4 slides exportées</span>
+    </div><div style="display: flex; gap: 12px; align-items: center; margin-top: 16px; font-family: &quot;DM Sans&quot;, sans-serif;">
+      <button id="nmf-export-btn" style="
+        background:#7B4FE0;border:none;color:white;
+        padding:11px 22px;border-radius:8px;cursor:pointer;
+        font-size:13px;font-weight:500;letter-spacing:1px;
+        text-transform:uppercase;font-family:inherit;
+        transition:all .2s;">↓ Exporter PNG</button>
+      <span id="nmf-export-status" style="
+        font-size:12px;color:rgba(255,255,255,0.5);letter-spacing:1px;"></span>
+    </div></body></html>

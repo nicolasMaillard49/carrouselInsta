@@ -1,0 +1,11 @@
+{
+  "name": "carousels-insta",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Bibliothèque de carousels Instagram NMF Agence",
+  "scripts": {
+    "build": "node scripts/build-index.js",
+    "serve": "npx --yes serve@latest -l 5500 ."
+  }
+}

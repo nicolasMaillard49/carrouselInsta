@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carousels Instagram — NMF Agence</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --v:    #7B4FE0;
+    --vbg:  #EDE8F8;
+    --bg:   #F5F0E6;
+    --dark: #1A1A1A;
+    --txt:  #1A1A1A;
+    --mut:  #6B6B6B;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    background: var(--bg);
+    color: var(--txt);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+    padding: 60px 40px 80px;
+  }
+  header {
+    max-width: 1400px;
+    margin: 0 auto 50px;
+  }
+  .label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 12px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--v);
+    font-weight: 500;
+    margin-bottom: 18px;
+  }
+  .label::before {
+    content: '';
+    width: 28px;
+    height: 2px;
+    background: var(--v);
+  }
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: clamp(48px, 6vw, 84px);
+    line-height: 1.05;
+    letter-spacing: -1px;
+    color: var(--dark);
+  }
+  h1 em {
+    font-style: italic;
+    font-weight: 400;
+    color: var(--v);
+  }
+  .subtitle {
+    margin-top: 24px;
+    max-width: 560px;
+    font-size: 18px;
+    line-height: 1.6;
+    color: var(--mut);
+  }
+  .meta-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 40px;
+    padding-top: 24px;
+    border-top: 1px solid rgba(26,26,26,0.1);
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--mut);
+  }
+  .stats { display: flex; gap: 32px; }
+  .stats strong { color: var(--dark); font-weight: 500; }
+  main {
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 32px;
+  }
+  .card {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.04);
+    transition: all .25s ease;
+    cursor: pointer;
+    text-decoration: none;
+    color: inherit;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid rgba(26,26,26,0.05);
+  }
+  .card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(123,79,224,0.15);
+    border-color: rgba(123,79,224,0.2);
+  }
+  .card-thumb {
+    aspect-ratio: 4/5;
+    background: var(--bg);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    color: rgba(123,79,224,0.4);
+    font-size: 120px;
+  }
+  .card-thumb.dark {
+    background: var(--dark);
+    color: rgba(155,127,235,0.4);
+  }
+  .card-num {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    font-family: 'DM Sans', sans-serif;
+    font-style: normal;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--mut);
+  }
+  .card-thumb.dark .card-num { color: rgba(255,255,255,0.4); }
+  .card-body {
+    padding: 24px 22px 26px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .card-date {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--v);
+    font-weight: 500;
+  }
+  .card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    line-height: 1.2;
+    color: var(--dark);
+    font-weight: 700;
+    letter-spacing: -0.3px;
+  }
+  .card-tag {
+    margin-top: auto;
+    padding-top: 10px;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--mut);
+  }
+  .empty {
+    text-align: center;
+    padding: 100px 20px;
+    color: var(--mut);
+  }
+  .empty h2 {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: 32px;
+    color: var(--dark);
+    margin-bottom: 12px;
+  }
+  .empty code {
+    display: inline-block;
+    margin-top: 16px;
+    padding: 10px 18px;
+    background: var(--vbg);
+    color: var(--v);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    border-radius: 6px;
+    border: 1px solid rgba(123,79,224,0.2);
+  }
+  footer {
+    margin-top: 80px;
+    padding-top: 30px;
+    border-top: 1px solid rgba(26,26,26,0.1);
+    text-align: center;
+    font-size: 12px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--mut);
+    max-width: 1400px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="label">Bibliothèque Carousels</div>
+  <h1>Tous mes <em>carousels</em><br>Instagram NMF.</h1>
+  <p class="subtitle">Galerie des publications Instagram produites avec le skill <code>carousel-insta</code>. Chaque carousel est un fichier HTML autonome avec viewer interactif et export PNG intégré.</p>
+  <div class="meta-bar">
+    <div class="stats">
+      <div><strong id="count">0</strong> carousels</div>
+      <div>NMF Agence Web</div>
+    </div>
+    <div>
+      <a href="calendrier.html" style="color:#7B4FE0;text-decoration:none;font-weight:500">→ Calendrier éditorial</a>
+      <span style="margin:0 16px;color:rgba(26,26,26,0.2)">|</span>
+      Bordeaux · Nîmes
+    </div>
+  </div>
+</header>
+<main>
+  <div class="grid" id="grid"></div>
+  <div class="empty" id="empty" style="display:none">
+    <h2>Aucun carousel pour le moment</h2>
+    <p>Demande à Claude : <code>crée un carousel insta sur [sujet]</code></p>
+  </div>
+</main>
+<footer>NMF Agence Web · @nmf.agence · nmf-agence.com</footer>
+
+<script>
+const carousels = window.__CAROUSELS__ || [];
+
+const grid = document.getElementById('grid');
+const empty = document.getElementById('empty');
+const count = document.getElementById('count');
+
+count.textContent = String(carousels.length).padStart(2, '0');
+
+if (carousels.length === 0) {
+  empty.style.display = 'block';
+} else {
+  carousels
+    .sort((a, b) => b.date.localeCompare(a.date))
+    .forEach((c, i) => {
+      const card = document.createElement('a');
+      card.className = 'card';
+      card.href = `carousels/${c.file}`;
+      card.innerHTML = `
+        <div class="card-thumb ${c.style === 'dark' ? 'dark' : ''}">
+          <div class="card-num">NMF · ${String(i + 1).padStart(2, '0')}/${String(carousels.length).padStart(2, '0')}</div>
+          ${c.cover || `<em>${i + 1}</em>`}
+        </div>
+        <div class="card-body">
+          <div class="card-date">${c.date}</div>
+          <div class="card-title">${c.title}</div>
+          ${c.tag ? `<div class="card-tag">${c.tag}</div>` : ''}
+        </div>
+      `;
+      grid.appendChild(card);
+    });
+}
+</script>
+<script src="carousels.js"></script>
+</body>
+</html>

@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Arrêtez de bricoler sur Wix. — NMF Agence</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=DM+Sans:wght@300;400;500;700&display=swap');
+
+:root {
+  --v:    #7B4FE0;
+  --vc:   #9B7FEB;
+  --vbg:  #EDE8F8;
+  --bg:   #F5F0E6;
+  --creme:#FAF7F2;
+  --dark: #1A1A1A;
+  --txt:  #1A1A1A;
+  --mut:  #6B6B6B;
+  --w:    1080px;
+  --h:    1350px;
+  --sc:   0.34;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  background:#111; min-height:100vh;
+  display:flex; flex-direction:column; align-items:center;
+  padding:32px 16px 80px; gap:20px;
+  font-family:'DM Sans',sans-serif;
+}
+
+.sc-wrap {
+  width:calc(var(--w)*var(--sc));
+  height:calc(var(--h)*var(--sc));
+  position:relative; overflow:hidden;
+  border-radius:10px;
+  box-shadow:0 12px 50px rgba(0,0,0,0.55);
+  cursor:pointer;
+}
+.sc-inner {
+  width:var(--w); height:var(--h);
+  transform:scale(var(--sc));
+  transform-origin:top left;
+  position:absolute; top:0; left:0;
+}
+.slide {
+  width:1080px; height:1350px;
+  position:absolute; top:0; left:0;
+  display:none; flex-direction:column;
+  font-family:'Cormorant Garamond','Georgia',serif;
+  overflow:hidden;
+}
+.slide.on { display:flex; }
+
+/* Brackets coins */
+.bk {
+  position:absolute;
+  width:28px; height:28px;
+  border-color:rgba(26,26,26,0.25);
+  border-style:solid;
+}
+.bk-tl { top:36px; left:36px; border-width:2px 0 0 2px; }
+.bk-tr { top:36px; right:36px; border-width:2px 2px 0 0; }
+.bk-bl { bottom:36px; left:36px; border-width:0 0 2px 2px; }
+.bk-br { bottom:36px; right:36px; border-width:0 2px 2px 0; }
+.dark .bk { border-color:rgba(255,255,255,0.22); }
+
+/* Numérotation top */
+.slide-num {
+  position:absolute; top:44px;
+  left:50%; transform:translateX(-50%);
+  font-size:14px; letter-spacing:3px;
+  font-family:'DM Sans',sans-serif;
+  color:var(--mut);
+}
+.dark .slide-num { color:rgba(255,255,255,0.42); }
+
+/* Numéro géant filigrane */
+.big-num {
+  position:absolute; right:60px; top:60px;
+  font-size:360px; line-height:1;
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic;
+  color:rgba(0,0,0,0.05);
+  pointer-events:none; user-select:none;
+}
+
+/* Label catégorie */
+.cat-label {
+  display:flex; align-items:center; gap:12px;
+  font-size:13px; letter-spacing:3px;
+  font-family:'DM Sans',sans-serif;
+  color:var(--v); text-transform:uppercase;
+  margin-bottom:28px;
+}
+.cat-dash {
+  display:inline-block; width:28px; height:2px;
+  background:var(--v);
+}
+
+/* Titre principal */
+.title-xl {
+  font-size:96px; font-weight:700;
+  line-height:1.04; color:var(--dark);
+  letter-spacing:-1.5px;
+}
+.dark .title-xl { color:#F0EDE8; }
+.title-italic { font-style:italic; font-weight:400; color:var(--v); }
+.title-strike { text-decoration:line-through; opacity:0.5; }
+
+/* Séparateur violet sous titre */
+.title-sep {
+  width:48px; height:3px;
+  background:var(--v);
+  margin:32px 0 36px;
+}
+
+/* Corps texte */
+.body-text {
+  font-size:32px; line-height:1.65;
+  font-family:'DM Sans',sans-serif;
+  color:var(--dark); font-weight:300;
+}
+.dark .body-text { color:rgba(240,237,232,0.82); }
+.body-bold { font-weight:700; color:var(--dark); }
+.dark .body-bold { color:#F0EDE8; }
+
+/* Encadré EN VRAI */
+.en-vrai {
+  margin-top:44px;
+  padding:30px 34px;
+  background:var(--vbg);
+  border-left:3px solid var(--v);
+  border-radius:0 8px 8px 0;
+}
+.en-vrai-label {
+  font-size:12px; letter-spacing:3px;
+  font-family:'DM Sans',sans-serif;
+  color:var(--v); text-transform:uppercase;
+  margin-bottom:14px;
+}
+.en-vrai-text {
+  font-size:24px; font-style:italic;
+  line-height:1.65; color:var(--dark);
+  font-family:'Cormorant Garamond',serif;
+}
+
+/* Footer */
+.footer-nmf {
+  position:absolute;
+  bottom:0; left:0; right:0;
+  padding:22px 48px;
+  display:flex; align-items:center;
+  justify-content:space-between;
+  border-top:1px solid rgba(0,0,0,0.1);
+}
+.dark .footer-nmf { border-top:1px solid rgba(255,255,255,0.1); }
+.footer-left {
+  display:flex; align-items:center; gap:12px;
+  font-size:12px; letter-spacing:2px;
+  font-family:'DM Sans',sans-serif;
+  color:var(--mut); text-transform:uppercase;
+}
+.dark .footer-left { color:rgba(255,255,255,0.4); }
+.footer-right {
+  font-size:12px; letter-spacing:2px;
+  font-family:'DM Sans',sans-serif;
+  color:var(--mut); text-transform:uppercase;
+}
+.dark .footer-right { color:rgba(255,255,255,0.4); }
+
+/* Logo NMF cercle */
+.logo-nmf {
+  width:32px; height:32px;
+  border-radius:50%;
+  border:1.5px solid var(--mut);
+  display:flex; align-items:center; justify-content:center;
+  font-size:12px; font-weight:700; color:var(--mut);
+  font-family:'DM Sans',sans-serif;
+}
+.dark .logo-nmf { border-color:rgba(255,255,255,0.4); color:rgba(255,255,255,0.55); }
+
+/* Item liste numéroté */
+.item-card {
+  padding:32px 36px;
+  background:white;
+  border-radius:10px;
+  box-shadow:0 2px 16px rgba(0,0,0,0.04);
+  margin-bottom:14px;
+}
+.item-row { display:flex; align-items:flex-start; gap:26px; }
+.item-num {
+  font-size:54px; font-style:italic; color:var(--v);
+  opacity:0.7; line-height:0.95; min-width:70px;
+  font-family:'Cormorant Garamond',serif;
+}
+.item-label {
+  font-size:11px; letter-spacing:3px; color:var(--v);
+  font-family:'DM Sans',sans-serif; margin-bottom:8px;
+  text-transform:uppercase;
+}
+.item-title {
+  font-size:28px; color:var(--dark); margin-bottom:6px;
+  font-family:'Cormorant Garamond',serif; font-weight:600;
+  line-height:1.2;
+}
+.item-desc {
+  font-size:18px; color:var(--mut);
+  font-family:'DM Sans',sans-serif; line-height:1.5;
+}
+.item-desc strong { color:var(--dark); font-weight:500; }
+
+/* Navigation */
+.nav { display:flex; align-items:center; gap:14px; margin-top:6px; }
+.nav-btn {
+  background:rgba(255,255,255,0.08);
+  border:1px solid rgba(255,255,255,0.15);
+  color:rgba(255,255,255,0.75);
+  padding:9px 20px; border-radius:6px;
+  cursor:pointer; font-size:13px;
+  font-family:'DM Sans',sans-serif;
+  transition:all .18s;
+}
+.nav-btn:hover { background:rgba(123,79,224,0.3); border-color:rgba(123,79,224,0.5); color:#fff; }
+.dots { display:flex; gap:6px; }
+.dot {
+  width:7px; height:7px; border-radius:50%;
+  background:rgba(255,255,255,0.22); cursor:pointer;
+  transition:all .2s;
+}
+.dot.on { background:var(--v); width:22px; border-radius:4px; }
+.ctr { font-size:11px; color:rgba(255,255,255,0.32); font-family:'DM Sans',sans-serif; letter-spacing:2px; }
+
+/* Logo NMF en haut à gauche de chaque slide */
+.nmf-corner-logo {
+  position: absolute;
+  top: 40px; left: 40px;
+  width: 44px; height: 44px;
+  object-fit: contain;
+  z-index: 10;
+  pointer-events: none;
+}
+
+/* Caption block */
+.caption-block {
+  width:calc(var(--w)*var(--sc));
+  margin-top:24px;
+  background:var(--vbg);
+  border:1px solid rgba(123,79,224,0.25);
+  border-radius:10px;
+  overflow:hidden;
+  font-family:'DM Sans',sans-serif;
+}
+.caption-block header {
+  display:flex; justify-content:space-between; align-items:center;
+  padding:14px 18px;
+  background:rgba(123,79,224,0.06);
+  border-bottom:1px solid rgba(123,79,224,0.18);
+}
+.caption-tag {
+  font-size:11px; letter-spacing:3px; color:var(--v); text-transform:uppercase; font-weight:500;
+}
+.caption-copy {
+  background:var(--v); color:#fff; border:none;
+  padding:7px 14px; border-radius:6px;
+  font-size:12px; font-family:'DM Sans',sans-serif;
+  cursor:pointer; transition:all .18s; letter-spacing:0.5px;
+}
+.caption-copy:hover { background:#6238CC; }
+.caption-copy.ok { background:#2D7A3D; }
+.caption-body {
+  padding:18px 20px;
+  font-size:14px; line-height:1.65;
+  white-space:pre-wrap; word-break:break-word;
+  color:var(--dark); font-family:'DM Sans',sans-serif;
+  max-height:480px; overflow-y:auto;
+}
+</style>
+</head>
+<body>
+
+<div class="sc-wrap" onclick="next()">
+  <div class="sc-inner" id="si">
+
+    <!-- ─────────── SLIDE 1 · COVER SOMBRE ─────────── -->
+    <div class="slide dark" style="background:#1A1A1A; justify-content:center; align-items:center; text-align:center;">
+      <img class="nmf-corner-logo" src="/assets/logo-nmf-symbol.png" alt="NMF">
+      <div style="position:absolute;top:80px;left:50%;transform:translateX(-50%);
+        font-size:13px;letter-spacing:4px;color:rgba(255,255,255,0.4);
+        font-family:'DM Sans',sans-serif;white-space:nowrap;">
+        — MANIFESTE NMF · 01/04 —
+      </div>
+
+      <div style="padding:0 80px;text-align:center;">
+        <div style="font-size:118px;font-weight:700;line-height:1.0;color:#F0EDE8;
+          font-family:'Cormorant Garamond',serif;letter-spacing:-2.5px;">
+          Arrêtez de<br>
+          <span style="font-style:italic;color:var(--v)">bricoler</span><br>
+          sur <span style="text-decoration:line-through;opacity:0.4">Wix</span>.
+        </div>
+        <div style="margin-top:48px;font-size:24px;line-height:1.6;
+          color:rgba(240,237,232,0.55);font-family:'DM Sans',sans-serif;
+          max-width:720px;margin-left:auto;margin-right:auto;font-weight:300;">
+          3 raisons concrètes pour quitter<br>
+          les template-builders en 2026.
+        </div>
+        <div style="margin-top:64px;display:inline-block;
+          padding:16px 42px;border:1.5px solid rgba(255,255,255,0.28);
+          border-radius:100px;font-size:14px;letter-spacing:4px;
+          color:rgba(255,255,255,0.7);font-family:'DM Sans',sans-serif;">
+          → SWIPE
+        </div>
+      </div>
+
+      <div class="footer-nmf">
+        <div class="footer-left"><div class="logo-nmf">N</div>NMF Agence Web</div>
+        <div class="footer-right">@nmf.agence</div>
+      </div>
+    </div>
+
+    <!-- ─────────── SLIDE 2 · LES 3 RAISONS (LISTE) ─────────── -->
+    <div class="slide" style="background:var(--bg); padding:80px 68px 130px;">
+      <img class="nmf-corner-logo" src="/assets/logo-nmf-symbol.png" alt="NMF">
+      <div style="position:absolute;top:0;left:0;right:0;height:280px;
+        background:linear-gradient(180deg,rgba(155,127,235,0.18) 0%,transparent 100%);"></div>
+
+      <div class="slide-num">• NMF · 02/04 •</div>
+
+      <div style="position:relative;margin-top:80px;">
+        <div class="cat-label" style="margin-bottom:18px;"><span class="cat-dash"></span>TROIS RAISONS</div>
+        <div class="title-xl" style="font-size:82px;margin-bottom:48px;">
+          Pourquoi tu <span class="title-italic">paies</span><br>
+          plus pour avoir <span class="title-italic">moins.</span>
+        </div>
+
+        <div class="item-card">
+          <div class="item-row">
+            <div class="item-num">01</div>
+            <div>
+              <div class="item-label">TU LOUES</div>
+              <div class="item-title">Ton site ne t'appartient pas vraiment.</div>
+              <div class="item-desc">
+                Tu paies un <strong>abonnement à vie</strong>. Le jour où tu pars, tu perds tout — contenu, SEO, URL.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="item-card">
+          <div class="item-row">
+            <div class="item-num">02</div>
+            <div>
+              <div class="item-label">TU SUBIS</div>
+              <div class="item-title">Performance & SEO à la traîne.</div>
+              <div class="item-desc">
+                Code lourd, scripts inutiles, vitesse en berne. <strong>Google te déclasse</strong> et tu ne peux rien y faire.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="item-card" style="margin-bottom:0;">
+          <div class="item-row">
+            <div class="item-num">03</div>
+            <div>
+              <div class="item-label">TU PLAFONNES</div>
+              <div class="item-title">Aucune flexibilité quand tu grandis.</div>
+              <div class="item-desc">
+                Besoin d'une intégration custom, d'une API, d'un truc précis ? <strong>Impossible.</strong> Tu repars de zéro.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-nmf">
+        <div class="footer-left"><div class="logo-nmf">N</div>NMF Agence</div>
+        <div class="footer-right">BORDEAUX · NÎMES</div>
+      </div>
+    </div>
+
+    <!-- ─────────── SLIDE 3 · L'IMPACT / PUNCH ─────────── -->
+    <div class="slide" style="background:var(--bg); padding:110px 80px 130px;">
+      <img class="nmf-corner-logo" src="/assets/logo-nmf-symbol.png" alt="NMF">
+      <div class="slide-num">• NMF · 03/04 •</div>
+      <div class="big-num">!</div>
+
+      <div style="margin-top:90px;">
+        <div class="cat-label"><span class="cat-dash"></span>LA VRAIE FACTURE</div>
+
+        <div class="title-xl" style="font-size:88px;">
+          Tu paies <span class="title-italic">29 €/mois</span><br>
+          pour <span class="title-italic">perdre</span> des<br>
+          clients.
+        </div>
+
+        <div class="title-sep"></div>
+
+        <div class="body-text">
+          <span class="body-bold">348 €/an.</span> Pour un site qui charge en 6 secondes,<br>
+          que Google ignore, et que tu ne contrôles pas.
+        </div>
+        <div class="body-text" style="margin-top:24px;">
+          Pendant ce temps, tes concurrents ont un vrai site.
+        </div>
+
+        <div class="en-vrai">
+          <div class="en-vrai-label">EN VRAI</div>
+          <div class="en-vrai-text">
+            Un site sur-mesure coûte parfois moins cher sur 3 ans qu'un Wix.
+            Et tu en es propriétaire. Pour de vrai.
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-nmf">
+        <div class="footer-left"><div class="logo-nmf">N</div>NMF Agence</div>
+        <div class="footer-right">nmf-agence.com</div>
+      </div>
+    </div>
+
+    <!-- ─────────── SLIDE 4 · CTA FINAL ─────────── -->
+    <div class="slide" style="background:var(--creme); padding:80px 64px 130px;">
+      <img class="nmf-corner-logo" src="/assets/logo-nmf-symbol.png" alt="NMF">
+      <div style="position:absolute;top:0;right:0;width:460px;height:460px;
+        background:radial-gradient(circle,rgba(155,127,235,0.22) 0%,transparent 70%);
+        pointer-events:none;"></div>
+
+      <div style="position:absolute;top:44px;right:64px;font-size:11px;letter-spacing:3px;
+        color:var(--mut);font-family:'DM Sans',sans-serif;">FIN · 04/04</div>
+
+      <div style="margin-top:80px;position:relative;">
+        <div class="cat-label"><span>→</span> ON ARRÊTE LE BRICOLAGE</div>
+        <div class="title-xl" style="font-size:88px;margin-bottom:36px;">
+          Un vrai site.<br>
+          Le tien. <span class="title-italic">Vraiment.</span>
+        </div>
+
+        <div style="background:white;border-radius:14px;padding:36px 38px;margin-bottom:18px;
+          box-shadow:0 2px 24px rgba(0,0,0,0.06);">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+            <div style="font-style:italic;font-size:32px;color:var(--v);
+              font-family:'Cormorant Garamond',serif;">Site Vitrine</div>
+            <div style="background:var(--v);color:white;padding:6px 16px;border-radius:4px;
+              font-size:11px;letter-spacing:2px;font-family:'DM Sans',sans-serif;">CLÉ EN MAIN</div>
+          </div>
+          <div style="font-size:62px;font-style:italic;color:var(--v);
+            font-family:'Cormorant Garamond',serif;line-height:1;">
+            299 € <span style="font-size:26px;color:var(--mut)">+ 29 €/mois</span>
+          </div>
+          <div style="font-size:12px;letter-spacing:2px;color:var(--mut);
+            font-family:'DM Sans',sans-serif;margin-top:10px;">
+            CRÉATION · HÉBERGEMENT · MAINTENANCE INCLUSE
+          </div>
+        </div>
+
+        <div style="background:var(--v);border-radius:14px;padding:30px 36px;margin-bottom:30px;
+          color:white;text-align:center;">
+          <div style="font-size:13px;letter-spacing:4px;text-transform:uppercase;
+            font-family:'DM Sans',sans-serif;opacity:0.75;margin-bottom:10px;">
+            Devis gratuit en 24h
+          </div>
+          <div style="font-size:38px;font-style:italic;
+            font-family:'Cormorant Garamond',serif;line-height:1.2;">
+            Commentez « <strong style="font-weight:600">OK</strong> » pour ton devis
+          </div>
+        </div>
+
+        <div style="text-align:center;">
+          <div style="font-size:12px;letter-spacing:3px;color:var(--mut);
+            font-family:'DM Sans',sans-serif;margin-bottom:10px;">→ OU EN DM</div>
+          <div style="font-size:52px;font-style:italic;color:var(--v);
+            font-family:'Cormorant Garamond',serif;">@nmf.agence</div>
+        </div>
+      </div>
+
+      <div class="footer-nmf">
+        <div class="footer-left">nmf-agence.com</div>
+        <div class="footer-right">BORDEAUX · NÎMES</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="nav">
+  <button class="nav-btn" onclick="prev();event.stopPropagation()">←</button>
+  <div class="dots" id="dots"></div>
+  <button class="nav-btn" onclick="next();event.stopPropagation()">→</button>
+</div>
+<div class="ctr" id="ctr">1 / 4</div>
+
+<!-- Bloc Caption Instagram -->
+<section class="caption-block">
+  <header>
+    <span class="caption-tag">DESCRIPTION INSTAGRAM</span>
+    <button class="caption-copy" id="copyBtn" onclick="copyCaption()">📋 Copier la description</button>
+  </header>
+  <pre class="caption-body" id="caption-text">Arrêtez de bricoler sur Wix.
+
+3 raisons concrètes pour quitter les template-builders en 2026 — et reprendre la main sur ton site.
+
+→ Tu loues : ton site ne t'appartient pas vraiment
+→ Tu subis : performance & SEO à la traîne
+→ Tu plafonnes : zéro flexibilité quand tu grandis
+
+348 €/an pour un site lent que Google ignore. Pendant ce temps, tes concurrents ont un vrai site.
+
+📌 Sauvegarde ce post si tu ré-évalues ton site cette année.
+
+Commentez « OK » pour recevoir un devis gratuit en 24h — ou DM @nmf.agence.
+
+⸻
+
+#siteinternet #creationsiteweb #wix #agencewebbordeaux #agencewebnimes #webdesignfrance #seofrance #freelancefrance #entrepreneurfrancais #tpepme #nmfagence #webfrance</pre>
+</section>
+
+<script>
+let cur=0;
+const slides=document.querySelectorAll('.slide');
+const total=slides.length;
+const dotsEl=document.getElementById('dots');
+const ctrEl=document.getElementById('ctr');
+slides.forEach((_,i)=>{
+  const d=document.createElement('div');
+  d.className='dot'+(i===0?' on':'');
+  d.onclick=e=>{e.stopPropagation();goTo(i)};
+  dotsEl.appendChild(d);
+});
+function goTo(n){
+  slides[cur].classList.remove('on');
+  dotsEl.children[cur].classList.remove('on');
+  cur=(n+total)%total;
+  slides[cur].classList.add('on');
+  dotsEl.children[cur].classList.add('on');
+  ctrEl.textContent=(cur+1)+' / '+total;
+}
+function prev(){goTo(cur-1);}
+function next(){goTo(cur+1);}
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight')next();
+  if(e.key==='ArrowLeft')prev();
+});
+slides[0].classList.add('on');
+ctrEl.textContent='1 / '+total;
+
+function copyCaption(){
+  const txt=document.getElementById('caption-text').textContent;
+  navigator.clipboard.writeText(txt).then(()=>{
+    const b=document.getElementById('copyBtn');
+    const old=b.textContent;
+    b.textContent='✓ Copiée';
+    b.classList.add('ok');
+    setTimeout(()=>{ b.textContent=old; b.classList.remove('ok'); },1800);
+  });
+}
+</script>
+
+<script src="/assets/carousel-editor.js"></script>
+<script src="/assets/export-png.js"></script>
+</body>
+</html>

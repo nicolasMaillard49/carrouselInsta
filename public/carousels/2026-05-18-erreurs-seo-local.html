@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="fr" style=""><head>
+<meta charset="UTF-8">
+<title>5 erreurs qui tuent votre SEO local — NMF Agence</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=DM+Sans:wght@300;400;500;700&display=swap');
+
+:root {
+  --v:    #7B4FE0;
+  --vc:   #9B7FEB;
+  --vbg:  #EDE8F8;
+  --bg:   #F5F0E6;
+  --creme:#FAF7F2;
+  --dark: #1A1A1A;
+  --txt:  #1A1A1A;
+  --mut:  #6B6B6B;
+  --w:    1080px;
+  --h:    1350px;
+  --sc:   0.34;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body { background:#111; display:flex; flex-direction:column; align-items:center; padding:24px 12px; gap:16px; font-family:'DM Sans',sans-serif; min-height:100vh; }
+
+.sc-wrap {
+  width:calc(var(--w)*var(--sc));
+  height:calc(var(--h)*var(--sc));
+  position:relative; overflow:hidden;
+  border-radius:8px;
+  box-shadow:0 8px 40px rgba(0,0,0,0.5);
+  cursor:pointer;
+}
+.sc-inner {
+  width:var(--w); height:var(--h);
+  transform:scale(var(--sc));
+  transform-origin:top left;
+  position:absolute; top:0; left:0;
+}
+.slide {
+  width:1080px; height:1350px;
+  position:absolute; top:0; left:0;
+  display:none; flex-direction:column;
+  font-family:'Cormorant Garamond','Georgia',serif;
+  overflow:hidden;
+}
+.slide.on { display:flex; }
+
+/* Brackets coins */
+.bk { position:absolute; width:28px; height:28px; border-color:rgba(26,26,26,0.25); border-style:solid; }
+.bk-tl { top:36px; left:36px; border-width:2px 0 0 2px; }
+.bk-tr { top:36px; right:36px; border-width:2px 2px 0 0; }
+.bk-bl { bottom:36px; left:36px; border-width:0 0 2px 2px; }
+.bk-br { bottom:36px; right:36px; border-width:0 2px 2px 0; }
+.dark-slide .bk { border-color:rgba(255,255,255,0.2); }
+
+/* Numérotation top */
+.slide-num {
+  position:absolute; top:44px; left:50%; transform:translateX(-50%);
+  font-size:14px; letter-spacing:3px;
+  font-family:'DM Sans',sans-serif; color:var(--mut);
+}
+.dark-slide .slide-num { color:rgba(255,255,255,0.4); }
+
+/* Numéro géant filigrane */
+.big-num {
+  position:absolute; right:60px; top:80px;
+  font-size:340px; line-height:1;
+  font-family:'Cormorant Garamond',serif; font-style:italic;
+  color:rgba(0,0,0,0.05);
+  pointer-events:none; user-select:none;
+}
+
+/* Label catégorie */
+.cat-label {
+  display:flex; align-items:center; gap:10px;
+  font-size:13px; letter-spacing:3px;
+  font-family:'DM Sans',sans-serif;
+  color:var(--v); text-transform:uppercase;
+  margin-bottom:28px; font-weight:500;
+}
+.cat-dash { display:inline-block; width:28px; height:2px; background:var(--v); }
+
+/* Titre principal */
+.title-xl {
+  font-size:90px; font-weight:700;
+  line-height:1.05; color:var(--dark);
+  letter-spacing:-1px;
+}
+.title-italic { font-style:italic; font-weight:400; color:var(--v); }
+.title-sep { width:44px; height:3px; background:var(--v); margin:28px 0 36px; }
+
+/* Corps texte */
+.body-text {
+  font-size:26px; line-height:1.65;
+  font-family:'DM Sans',sans-serif;
+  color:var(--dark); font-weight:400;
+}
+.body-bold { font-weight:700; color:var(--dark); }
+
+/* Encadré EN VRAI */
+.en-vrai {
+  margin-top:40px; padding:28px 32px;
+  background:var(--vbg);
+  border-left:3px solid var(--v);
+  border-radius:0 8px 8px 0;
+}
+.en-vrai-label {
+  font-size:12px; letter-spacing:3px;
+  font-family:'DM Sans',sans-serif;
+  color:var(--v); text-transform:uppercase;
+  margin-bottom:12px; font-weight:500;
+}
+.en-vrai-text {
+  font-size:22px; font-style:italic;
+  line-height:1.6; color:var(--dark);
+  font-family:'Cormorant Garamond',serif;
+}
+
+/* Footer */
+.footer-nmf {
+  position:absolute; bottom:0; left:0; right:0;
+  padding:20px 44px;
+  display:flex; align-items:center; justify-content:space-between;
+  border-top:1px solid rgba(0,0,0,0.1);
+}
+.dark-slide .footer-nmf { border-top:1px solid rgba(255,255,255,0.1); }
+.footer-left {
+  display:flex; align-items:center; gap:12px;
+  font-size:12px; letter-spacing:2px;
+  font-family:'DM Sans',sans-serif;
+  color:var(--mut); text-transform:uppercase;
+}
+.dark-slide .footer-left { color:rgba(255,255,255,0.45); }
+.footer-right {
+  font-size:12px; letter-spacing:2px;
+  font-family:'DM Sans',sans-serif;
+  color:var(--mut); text-transform:uppercase;
+}
+.dark-slide .footer-right { color:rgba(255,255,255,0.45); }
+
+/* Logo NMF cercle */
+.logo-nmf {
+  width:32px; height:32px; border-radius:50%;
+  border:1.5px solid var(--mut);
+  display:flex; align-items:center; justify-content:center;
+  font-size:12px; font-weight:700; color:var(--mut);
+  font-family:'DM Sans',sans-serif;
+}
+.dark-slide .logo-nmf { border-color:rgba(255,255,255,0.45); color:rgba(255,255,255,0.55); }
+
+/* Navigation */
+.nav { display:flex; align-items:center; gap:12px; }
+.nav-btn {
+  background:rgba(255,255,255,0.08);
+  border:1px solid rgba(255,255,255,0.15);
+  color:rgba(255,255,255,0.7);
+  padding:9px 20px; border-radius:6px;
+  cursor:pointer; font-size:13px;
+  font-family:'DM Sans',sans-serif;
+  transition:all .18s;
+}
+.nav-btn:hover { background:rgba(123,79,224,0.3); border-color:rgba(123,79,224,0.5); }
+.dots { display:flex; gap:5px; }
+.dot { width:6px; height:6px; border-radius:50%; background:rgba(255,255,255,0.2); cursor:pointer; transition:all .2s; }
+.dot.on { background:var(--v); width:20px; border-radius:3px; }
+.ctr { font-size:11px; color:rgba(255,255,255,0.3); font-family:'DM Sans',sans-serif; }
+
+/* Logo NMF en haut à gauche de chaque slide */
+.nmf-corner-logo {
+  position: absolute;
+  top: 40px; left: 40px;
+  width: 44px; height: 44px;
+  object-fit: contain;
+  z-index: 10;
+  pointer-events: none;
+}
+
+/* Caption block */
+.caption-block {
+  width:calc(var(--w) * var(--sc));
+  background:#fff;
+  border:1px solid rgba(123,79,224,0.25);
+  border-radius:10px;
+  padding:18px 22px;
+  margin-top:8px;
+}
+.caption-block header {
+  display:flex; align-items:center; justify-content:space-between;
+  margin-bottom:14px; gap:10px;
+}
+.caption-tag {
+  font-family:'DM Sans',sans-serif; font-size:11px;
+  letter-spacing:3px; text-transform:uppercase;
+  color:var(--v); font-weight:500;
+}
+.caption-copy {
+  background:var(--v); color:#fff; border:none;
+  padding:8px 14px; border-radius:6px; cursor:pointer;
+  font-family:'DM Sans',sans-serif; font-size:12px;
+  letter-spacing:1px; transition:background .15s;
+}
+.caption-copy:hover { background:#5a35b8; }
+.caption-copy.ok { background:#2A8C7E; }
+.caption-body {
+  font-family:'DM Sans',sans-serif;
+  font-size:14px; line-height:1.65;
+  color:var(--dark);
+  white-space:pre-wrap; word-wrap:break-word;
+  background:var(--creme);
+  padding:14px 16px; border-radius:6px;
+}
+</style>
+<link rel="stylesheet" data-nmf-font="Cormorant Garamond" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,700&amp;display=swap"></head>
+<body style="overflow: hidden;">
+<div class="sc-wrap" onclick="next()" style="cursor: default;">
+  <div class="sc-inner" id="si">
+
+    <!-- SLIDE 1 : COVER (SOMBRE) -->
+    <div class="slide dark-slide on" style="background:#1A1A1A; justify-content:center; align-items:center; text-align:center;">
+      <img class="nmf-corner-logo" src="/assets/logo-nmf-symbol.png" alt="NMF">
+
+      <div style="position:absolute;top:80px;left:50%;transform:translateX(-50%);
+        font-size:13px;letter-spacing:4px;color:rgba(255,255,255,0.4);
+        font-family:'DM Sans',sans-serif;white-space:nowrap;">
+        — SEO LOCAL · ÉDITION 2026 —
+      </div>
+
+      <div style="padding:0 90px;">
+        <div style="font-size: 180.098px; font-weight: 700; line-height: 1; color: rgb(240, 237, 232); font-family: &quot;Cormorant Garamond&quot;, &quot;Cormorant Garamond&quot;, &quot;DM Sans&quot;, system-ui, sans-serif; letter-spacing: -4.22105px; padding: 0px;">
+          <span style="font-weight: 100;">5 <span style="text-decoration-line: underline;">erreurs</span><br>
+          qui </span><span style="font-weight: 100;"><span style="font-weight: 100;">tue</span>nt </span><span style="font-weight: 100;">votre<br>
+          <span style="font-style:italic;color:var(--v)"><span style="background-image: linear-gradient(135deg, rgb(244, 181, 142) 0%, rgb(241, 200, 212) 50%, rgb(199, 123, 146) 100%); background-clip: text; -webkit-text-fill-color: transparent; color: transparent;"><span style="background-image: linear-gradient(135deg, rgb(181, 160, 234) 0%, rgb(241, 200, 212) 33%, rgb(201, 162, 74) 66%, rgb(123, 79, 224) 100%); background-clip: text; -webkit-text-fill-color: transparent; color: transparent;">SEO </span><span style="background-image: linear-gradient(rgb(26, 26, 26) 0%, rgb(107, 107, 107) 100%); background-clip: text; -webkit-text-fill-color: transparent; color: transparent;"><span style="background-image: linear-gradient(rgb(255, 255, 255) 0%, rgb(240, 237, 232) 100%); background-clip: text; -webkit-text-fill-color: transparent; color: transparent;"><span style="background-image: linear-gradient(135deg, rgb(181, 160, 234) 0%, rgb(123, 79, 224) 50%, rgb(78, 58, 179) 100%); background-clip: text; -webkit-text-fill-color: transparent; color: transparent;"><span style="background-image: linear-gradient(rgb(123, 39, 64) 0%, rgb(123, 79, 224) 100%); background-clip: text; -webkit-text-fill-color: transparent; color: transparent;">local</span></span></span></span>.</span></span></span><span style="font-style:italic;color:var(--v)"></span>
+        </div>
+        <div style="margin-top:48px;font-size:24px;line-height:1.6;
+          color:rgba(240,237,232,0.55);font-family:'DM Sans',sans-serif;
+          max-width:760px;margin-left:auto;margin-right:auto;">
+          Pourquoi vos clients tombent sur vos concurrents<br>quand ils tapent « près de chez moi ».
+        </div>
+        <div style="margin-top:64px;display:inline-block;
+          padding:16px 40px;border:1.5px solid rgba(255,255,255,0.25);
+          border-radius:100px;font-size:15px;letter-spacing:3px;
+          color:rgba(255,255,255,0.6);font-family:'DM Sans',sans-serif;">
+          → SWIPE
+        </div>
+      </div>
+
+      <div class="footer-nmf">
+        <div class="footer-left"><div class="logo-nmf">N</div><span>NMF AGENCE WEB</span></div>
+        <div class="footer-right">@nmf.agence</div>
+      </div>
+    </div>
+
+    <!-- SLIDE 2 : DIAGNOSTIC / LISTE 5 ERREURS -->
+    <div class="slide" style="background:var(--bg); padding:80px 70px 120px;">
+      <img class="nmf-corner-logo" src="/assets/logo-nmf-symbol.png" alt="NMF">
+      <div class="slide-num">• NMF · 02/04 •</div>
+
+      <div style="position:absolute;top:0;left:0;right:0;height:300px;
+        background:linear-gradient(180deg,rgba(155,127,235,0.15) 0%,transparent 100%);"></div>
+
+      <div style="position:relative;margin-top:60px;">
+        <div class="cat-label"><span class="cat-dash"></span>LE DIAGNOSTIC</div>
+        <div class="title-xl" style="font-size: 90px; margin-bottom: 42px; font-family: &quot;Cormorant Garamond&quot;, &quot;Cormorant Garamond&quot;, &quot;DM Sans&quot;, system-ui, sans-serif; line-height: 1.05; letter-spacing: -1px; font-weight: 700; font-style: normal;">
+          Les 5 erreurs qui<br>vous <span class="title-italic">invisibilisent.</span>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:14px;">
+
+          <div style="padding:22px 28px;background:#fff;border-radius:8px;display:flex;gap:22px;align-items:flex-start;">
+            <div style="font-size: 61.4507px; font-style: italic; color: var(--v); opacity: 0.6; line-height: 1; min-width: 54px; font-family: &quot;Cormorant Garamond&quot;, serif; letter-spacing: 0px; padding: 0px;" class="">01</div>
+            <div>
+              <div style="font-size: 16.8989px; letter-spacing: 4.6088px; color: var(--v); font-family: &quot;DM Sans&quot;, sans-serif; margin-bottom: 6px; font-weight: 500; padding: 0px;" class="">GOOGLE BUSINESS</div>
+              <div style="font-size: 33.7979px; color: var(--dark); font-family: &quot;DM Sans&quot;, sans-serif; letter-spacing: 0px; padding: 0px;" class="">Fiche vide, photos floues, horaires faux.</div>
+            </div>
+          </div>
+
+          <div style="padding:22px 28px;background:#fff;border-radius:8px;display:flex;gap:22px;align-items:flex-start;">
+            <div style="font-size: 61.4507px; font-style: italic; color: var(--v); opacity: 0.6; line-height: 1; min-width: 54px; font-family: &quot;Cormorant Garamond&quot;, serif; letter-spacing: 0px; padding: 0px;" class="">02</div>
+            <div>
+              <div style="font-size: 16.8989px; letter-spacing: 4.6088px; color: var(--v); font-family: &quot;DM Sans&quot;, sans-serif; margin-bottom: 6px; font-weight: 500; padding: 0px;" class="">AVIS CLIENTS</div>
+              <div style="font-size: 33.7979px; color: var(--dark); font-family: &quot;DM Sans&quot;, sans-serif; letter-spacing: 0px; padding: 0px;" class="">Zéro étoile, ou aucune réponse aux avis.</div>
+            </div>
+          </div>
+
+          <div style="padding:22px 28px;background:#fff;border-radius:8px;display:flex;gap:22px;align-items:flex-start;">
+            <div style="font-size: 61.4507px; font-style: italic; color: var(--v); opacity: 0.6; line-height: 1; min-width: 54px; font-family: &quot;Cormorant Garamond&quot;, serif; letter-spacing: 0px; padding: 0px;" class="">03</div>
+            <div>
+              <div style="font-size: 16.8989px; letter-spacing: 4.6088px; color: var(--v); font-family: &quot;DM Sans&quot;, sans-serif; margin-bottom: 6px; font-weight: 500; padding: 0px;" class="">BALISES SEO</div>
+              <div style="font-size: 33.7979px; color: var(--dark); font-family: &quot;DM Sans&quot;, sans-serif; letter-spacing: 0px; padding: 0px;" class="">Title et meta description absents ou génériques.</div>
+            </div>
+          </div>
+
+          <div style="padding:22px 28px;background:#fff;border-radius:8px;display:flex;gap:22px;align-items:flex-start;">
+            <div style="font-size: 61.4507px; font-style: italic; color: var(--v); opacity: 0.6; line-height: 1; min-width: 54px; font-family: &quot;Cormorant Garamond&quot;, serif; letter-spacing: 0px; padding: 0px;" class="">04</div>
+            <div>
+              <div style="font-size: 16.8989px; letter-spacing: 4.6088px; color: var(--v); font-family: &quot;DM Sans&quot;, sans-serif; margin-bottom: 6px; font-weight: 500; padding: 0px;" class="">NAP INCOHÉRENT</div>
+              <div style="font-size: 33.7979px; color: var(--dark); font-family: &quot;DM Sans&quot;, sans-serif; letter-spacing: 0px; padding: 0px;" class="">Nom, adresse, téléphone différents selon les annuaires.</div>
+            </div>
+          </div>
+
+          <div style="padding:22px 28px;background:#fff;border-radius:8px;display:flex;gap:22px;align-items:flex-start;">
+            <div style="font-size: 61.4507px; font-style: italic; color: var(--v); opacity: 0.6; line-height: 1; min-width: 54px; font-family: &quot;Cormorant Garamond&quot;, serif; letter-spacing: 0px; padding: 0px;" class="">05</div>
+            <div>
+              <div style="font-size: 16.8989px; letter-spacing: 4.6088px; color: var(--v); font-family: &quot;DM Sans&quot;, sans-serif; margin-bottom: 6px; font-weight: 500; padding: 0px;" class="">SITE LENT</div>
+              <div style="font-size: 33.7979px; color: var(--dark); font-family: &quot;DM Sans&quot;, sans-serif; letter-spacing: 0px; padding: 0px;" class="">Chargement &gt; 3 sec : Google vous déclasse.</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="footer-nmf">
+        <div class="footer-left"><div class="logo-nmf">N</div><span>NMF AGENCE</span></div>
+        <div class="footer-right">BORDEAUX · NÎMES</div>
+      </div>
+    </div>
+
+    <!-- SLIDE 3 : IMPACT / CONSÉQUENCES CHIFFRÉES -->
+    <div class="slide" style="background:var(--bg); padding:100px 80px 120px;">
+      <img class="nmf-corner-logo" src="/assets/logo-nmf-symbol.png" alt="NMF">
+      <div class="slide-num">• NMF · 03/04 •</div>
+      <div class="big-num">!</div>
+
+      <div style="margin-top:70px;position:relative;">
+        <div class="cat-label"><span class="cat-dash"></span>L'IMPACT RÉEL</div>
+
+        <div class="title-xl" style="">
+          Chaque erreur<br>vous <span class="title-italic">coûte</span> des<br>clients.
+        </div>
+        <div class="title-sep"></div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:36px;">
+          <div style="padding:24px 28px;background:#fff;border-radius:10px;">
+            <div style="font-size: 72.3564px; font-style: italic; color: var(--v); font-family: &quot;Cormorant Garamond&quot;, serif; line-height: 1; letter-spacing: 0px; padding: 0px;" class="">46 %</div>
+            <div style="margin-top: 10px; font-size: 21.4389px; line-height: 1.5; color: var(--mut); font-family: &quot;DM Sans&quot;, sans-serif; letter-spacing: 0px; padding: 0px;" class="">des recherches Google ont une intention locale.</div>
+          </div>
+          <div style="padding:24px 28px;background:#fff;border-radius:10px;">
+            <div style="font-size: 72.3564px; font-style: italic; color: var(--v); font-family: &quot;Cormorant Garamond&quot;, serif; line-height: 1; letter-spacing: 0px; padding: 0px;" class="">76 %</div>
+            <div style="margin-top: 10px; font-size: 21.4389px; line-height: 1.5; color: var(--mut); font-family: &quot;DM Sans&quot;, sans-serif; letter-spacing: 0px; padding: 0px;" class="">des recherches locales = une visite sous 24 h.</div>
+          </div>
+          <div style="padding:24px 28px;background:#fff;border-radius:10px;">
+            <div style="font-size: 72.3564px; font-style: italic; color: var(--v); font-family: &quot;Cormorant Garamond&quot;, serif; line-height: 1; letter-spacing: 0px; padding: 0px;" class="">3 sec</div>
+            <div style="margin-top: 10px; font-size: 21.4389px; line-height: 1.5; color: var(--mut); font-family: &quot;DM Sans&quot;, sans-serif; letter-spacing: 0px; padding: 0px;" class="">au-delà, 53 % des visiteurs ferment l'onglet.</div>
+          </div>
+          <div style="padding:24px 28px;background:#fff;border-radius:10px;">
+            <div style="font-size: 72.3564px; font-style: italic; color: var(--v); font-family: &quot;Cormorant Garamond&quot;, serif; line-height: 1; letter-spacing: 0px; padding: 0px;" class="">87 %</div>
+            <div style="margin-top: 10px; font-size: 21.4389px; line-height: 1.5; color: var(--mut); font-family: &quot;DM Sans&quot;, sans-serif; letter-spacing: 0px; padding: 0px;" class="">des clients lisent les avis avant de venir.</div>
+          </div>
+        </div>
+
+        <div class="en-vrai">
+          <div class="en-vrai-label" style="font-size: 16.0792px; letter-spacing: 4.0198px; padding: 0px;">EN VRAI</div>
+          <div class="en-vrai-text" style="font-size: 29.4785px; letter-spacing: 0px; padding: 0px;">
+            Pas besoin d'être premier sur « plombier ».
+            Il faut être visible sur « plombier Bordeaux Saint-Pierre » — c'est là que vos vrais clients cherchent.
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-nmf">
+        <div class="footer-left"><div class="logo-nmf">N</div><span>NMF AGENCE</span></div>
+        <div class="footer-right">BORDEAUX · NÎMES</div>
+      </div>
+    </div>
+
+    <!-- SLIDE 4 : CTA / SAUVEGARDEZ -->
+    <div class="slide" style="background:var(--creme); padding:80px 64px 120px;">
+      <img class="nmf-corner-logo" src="/assets/logo-nmf-symbol.png" alt="NMF">
+
+      <div style="position:absolute;top:0;right:0;width:460px;height:460px;
+        background:radial-gradient(circle,rgba(155,127,235,0.22) 0%,transparent 70%);
+        pointer-events:none;"></div>
+
+      <div style="position:absolute;top:44px;right:64px;font-size:11px;letter-spacing:3px;color:var(--mut);font-family:'DM Sans',sans-serif;">FIN / 04</div>
+
+      <div style="margin-top:90px;position:relative;text-align:center;">
+
+        <div style="display:inline-flex;align-items:center;gap:10px;margin-bottom:28px;
+          font-size:13px;letter-spacing:3px;color:var(--v);font-family:'DM Sans',sans-serif;font-weight:500;">
+          <span style="display:inline-block;width:28px;height:2px;background:var(--v);"></span>
+          PROCHAINE ÉTAPE
+        </div>
+
+        <div class="title-xl" style="font-size:96px;line-height:1.04;margin-bottom:32px;">
+          Sauvegardez<br>ce post.
+        </div>
+
+        <div style="font-size:24px;line-height:1.6;color:var(--mut);font-family:'DM Sans',sans-serif;max-width:760px;margin:0 auto 56px;">
+          Ressortez-le quand vous reverrez<br>votre référencement local.<br>Ou envoyez-le à votre développeur.
+        </div>
+
+        <div style="background:#fff;border-radius:14px;padding:40px 48px;margin:0 auto 32px;max-width:760px;box-shadow:0 4px 28px rgba(0,0,0,0.06);">
+          <div style="font-size:12px;letter-spacing:3px;color:var(--mut);font-family:'DM Sans',sans-serif;margin-bottom:14px;font-weight:500;">VOUS VOULEZ UN AUDIT ?</div>
+          <div style="font-size:30px;color:var(--dark);font-family:'Cormorant Garamond',serif;margin-bottom:24px;line-height:1.4;">
+            On regarde gratuitement votre <em style="color:var(--v)">SEO local</em><br>et on vous dit ce qui pèche.
+          </div>
+          <div style="display:flex;align-items:center;justify-content:center;gap:32px;flex-wrap:wrap;">
+            <div style="font-size:48px;font-style:italic;color:var(--v);font-family:'Cormorant Garamond',serif;">@nmf.agence</div>
+            <div style="font-size:18px;color:var(--mut);font-family:'DM Sans',sans-serif;">ou DM directement.</div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="footer-nmf">
+        <div class="footer-left"><div class="logo-nmf">N</div><span>nmf-agence.com</span></div>
+        <div class="footer-right">BORDEAUX · NÎMES</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="nav">
+  <button class="nav-btn" onclick="prev();event.stopPropagation()">←</button>
+  <div class="dots" id="dots"><div class="dot on"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
+  <button class="nav-btn" onclick="next();event.stopPropagation()">→</button>
+</div>
+<div class="ctr" id="ctr">1 / 4</div>
+
+<!-- Caption Instagram -->
+<section class="caption-block">
+  <header>
+    <span class="caption-tag">DESCRIPTION INSTAGRAM</span>
+    <button class="caption-copy" id="copy-btn" onclick="copyCaption()">📋 Copier la description</button>
+  </header>
+  <pre class="caption-body" id="caption-text">Vos clients cherchent « près de chez moi ». Ils tombent sur vos concurrents.
+
+5 erreurs qui plombent votre référencement local — et comment les repérer en 5 minutes.
+
+→ Une fiche Google Business à moitié remplie
+→ Aucun avis client (ou aucune réponse aux avis)
+→ Des balises SEO génériques, identiques à toutes vos pages
+→ Un NAP (nom, adresse, téléphone) incohérent d'un annuaire à l'autre
+→ Un site qui met plus de 3 secondes à charger
+
+46 % des recherches Google ont une intention locale. 76 % débouchent sur une visite physique sous 24 h. Si vous n'apparaissez pas, ce sont littéralement des clients qui passent devant chez vous sans entrer.
+
+📌 Sauvegardez ce post pour le ressortir au prochain audit de votre site.
+
+Besoin d'un regard extérieur ? On audite gratuitement votre SEO local et on vous dit exactement ce qui pèche. DM ouvert sur @nmf.agence.
+
+⸻
+
+#agenceweb #sitewebpro #creationsite #agencewebfrance #freelancebordeaux #digitalbordeaux #webagency #webbordeaux #artisanconnecte #restaurantconnecte #tpefrance #nmfagence</pre>
+</section>
+
+<script>
+let cur=0;
+const slides=document.querySelectorAll('.slide');
+const total=slides.length;
+const dotsEl=document.getElementById('dots');
+const ctrEl=document.getElementById('ctr');
+slides.forEach((_,i)=>{
+  const d=document.createElement('div');
+  d.className='dot'+(i===0?' on':'');
+  d.onclick=e=>{e.stopPropagation();goTo(i)};
+  dotsEl.appendChild(d);
+});
+function goTo(n){
+  slides[cur].classList.remove('on');
+  dotsEl.children[cur].classList.remove('on');
+  cur=(n+total)%total;
+  slides[cur].classList.add('on');
+  dotsEl.children[cur].classList.add('on');
+  ctrEl.textContent=(cur+1)+' / '+total;
+}
+function prev(){goTo(cur-1);}
+function next(){goTo(cur+1);}
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight')next();
+  if(e.key==='ArrowLeft')prev();
+});
+slides[0].classList.add('on');
+ctrEl.textContent='1 / '+total;
+
+function copyCaption(){
+  const txt=document.getElementById('caption-text').textContent;
+  navigator.clipboard.writeText(txt).then(()=>{
+    const btn=document.getElementById('copy-btn');
+    const orig=btn.textContent;
+    btn.textContent='✓ Copié !';
+    btn.classList.add('ok');
+    setTimeout(()=>{btn.textContent=orig;btn.classList.remove('ok');},1800);
+  });
+}
+</script>
+
+<script src="/assets/carousel-editor.js"></script>
+<script src="/assets/export-png.js"></script>
+
+
+<div style="display: flex; gap: 12px; align-items: center; margin-top: 16px; font-family: &quot;DM Sans&quot;, sans-serif;">
+      <button id="nmf-export-btn" style="
+        background:#7B4FE0;border:none;color:white;
+        padding:11px 22px;border-radius:8px;cursor:pointer;
+        font-size:13px;font-weight:500;letter-spacing:1px;
+        text-transform:uppercase;font-family:inherit;
+        transition:all .2s;">↓ Exporter PNG</button>
+      <span id="nmf-export-status" style="
+        font-size:12px;color:rgba(255,255,255,0.5);letter-spacing:1px;"></span>
+    </div><lt-toolbar data-lt-adjust-appearance="true" data-lt-force-appearance="dark" style="display: none;"><lt-div class="lt-toolbar__wrapper" style="left: 953px; position: absolute !important; top: 464px !important; bottom: auto !important; z-index: auto; opacity: 1 !important; pointer-events: all !important;"><lt-div class="lt-toolbar__extras"><lt-span class="lt-toolbar__disable-icon"><lt-comp-icon class="lt-icon--disable lt-icon--clickable" data-lt-prevent-focus="true"><lt-span class="lt-icon__icon lt-icon__disable"></lt-span></lt-comp-icon></lt-span><lt-div class="lt-toolbar__divider"></lt-div><lt-div class="lt-toolbar__premium-icon"></lt-div><lt-span class="lt-toolbar__rephrasing-icon"><lt-comp-icon class="lt-icon--ai-tools lt-icon--clickable" data-lt-prevent-focus="true"><lt-span class="lt-icon__icon lt-icon__ai-tools"></lt-span></lt-comp-icon></lt-span><lt-span class="lt-toolbar__rephrasing-icon lt-toolbar__rephrasing-icon--disabled lt-toolbar__rephrasing-icon--hidden"><lt-comp-icon class="lt-icon--ai-tools lt-icon--clickable" data-lt-prevent-focus="true"><lt-span class="lt-icon__icon lt-icon__ai-tools"></lt-span></lt-comp-icon></lt-span></lt-div><lt-div class="lt-toolbar__status-icon lt-toolbar__status-icon--has-no-errors"><lt-span class="lt-icon__tooltip lt-icon__tooltip--top-right"></lt-span></lt-div><lt-div class="lt-toolbar__premium-icon-dot"></lt-div></lt-div></lt-toolbar></body></html>

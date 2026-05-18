@@ -1,0 +1,784 @@
+{
+  "meta": {
+    "title": "Calendrier éditorial Instagram NMF Agence",
+    "duration": "12 semaines (36 posts)",
+    "rhythm": "3 posts/semaine · Lundi 8h30 · Mercredi 12h30 · Vendredi 18h00",
+    "stories": "Stories quotidiennes en parallèle",
+    "startDate": "2026-04-20",
+    "endDate": "2026-07-10",
+    "totalPosts": 36,
+    "totalCarousels": 17
+  },
+  "phases": [
+    {
+      "name": "LANCEMENT",
+      "weeks": "S01 – S04",
+      "objective": "Poser l'identité, rendre l'agence visible",
+      "kpi": "Croissance followers · saves"
+    },
+    {
+      "name": "AUTORITÉ",
+      "weeks": "S05 – S10",
+      "objective": "Prouver l'expertise, bâtir la crédibilité",
+      "kpi": "Reach · partages · complétion carrousel"
+    },
+    {
+      "name": "CONVERSION",
+      "weeks": "S11 – S12+",
+      "objective": "Transformer l'audience en leads qualifiés",
+      "kpi": "DM · clics bio · devis demandés"
+    }
+  ],
+  "pillars": [
+    {
+      "name": "MANIFESTE",
+      "share": "15 %",
+      "role": "Incarner la vision",
+      "angles": "Pourquoi NMF · Edito · Citation"
+    },
+    {
+      "name": "OFFRE",
+      "share": "25 %",
+      "role": "Vendre clairement",
+      "angles": "Tarifs · Délais · Services · Parrainage"
+    },
+    {
+      "name": "PREUVE",
+      "share": "25 %",
+      "role": "Montrer la qualité",
+      "angles": "Case study · Avant/après · Témoignages · Stack"
+    },
+    {
+      "name": "ÉDUCATION",
+      "share": "25 %",
+      "role": "Partager l'expertise",
+      "angles": "Tips · Comparatifs · Mythes à casser"
+    },
+    {
+      "name": "COULISSES",
+      "share": "10 %",
+      "role": "Humaniser la marque",
+      "angles": "BTS · Setup · Journée type · Perso"
+    }
+  ],
+  "posts": [
+    {
+      "id": "01",
+      "phase": "LANCEMENT",
+      "week": "S01",
+      "date": "2026-04-20",
+      "day": "Lundi",
+      "time": "08:30",
+      "pillar": "MANIFESTE",
+      "format": "Carrousel 6 slides",
+      "isCarousel": true,
+      "hook": "Votre site livré en 48 heures.",
+      "description": "Post de lancement. Hook fort, 3 lignes éditoriales, italique violet sur ‹48 heures›. Le carrousel déjà produit.",
+      "cta": "DM pour devis · lien bio",
+      "status": "À faire"
+    },
+    {
+      "id": "02",
+      "phase": "LANCEMENT",
+      "week": "S01",
+      "date": "2026-04-22",
+      "day": "Mercredi",
+      "time": "12:30",
+      "pillar": "MANIFESTE",
+      "format": "Single image",
+      "isCarousel": false,
+      "hook": "Bonjour. Je suis NMF.",
+      "description": "Présentation de l'agence en 1 visuel. Logo symbole + baseline + signature fondateur.",
+      "cta": "Suivez pour voir le process",
+      "status": "À faire"
+    },
+    {
+      "id": "03",
+      "phase": "LANCEMENT",
+      "week": "S01",
+      "date": "2026-04-24",
+      "day": "Vendredi",
+      "time": "18:00",
+      "pillar": "OFFRE",
+      "format": "Carrousel 5 slides",
+      "isCarousel": true,
+      "hook": "Ce qu'on fait.",
+      "description": "Les 4 services détaillés (Vitrine · Réservation · E-commerce · IA téléphonique), 1 slide par service + CTA final.",
+      "cta": "Devis gratuit en DM",
+      "status": "À faire"
+    },
+    {
+      "id": "04",
+      "phase": "LANCEMENT",
+      "week": "S02",
+      "date": "2026-04-27",
+      "day": "Lundi",
+      "time": "08:30",
+      "pillar": "OFFRE",
+      "format": "Carrousel 6 slides",
+      "isCarousel": true,
+      "hook": "299 €. 48 h. Pas de surprise.",
+      "description": "Décomposition visuelle du prix et des délais. Transparence radicale comme argument de vente.",
+      "cta": "DM pour bloquer un slot",
+      "status": "À faire"
+    },
+    {
+      "id": "05",
+      "phase": "LANCEMENT",
+      "week": "S02",
+      "date": "2026-04-29",
+      "day": "Mercredi",
+      "time": "12:30",
+      "pillar": "ÉDUCATION",
+      "format": "Reel 20 sec",
+      "isCarousel": false,
+      "hook": "3 signes que votre site vous fait perdre des clients.",
+      "description": "Hook rapide, 3 cas concrets (site lent / pas mobile / SEO invisible). Storytelling + B-roll.",
+      "cta": "Sauvegardez ce post",
+      "status": "À faire"
+    },
+    {
+      "id": "06",
+      "phase": "LANCEMENT",
+      "week": "S02",
+      "date": "2026-05-01",
+      "day": "Vendredi",
+      "time": "18:00",
+      "pillar": "PREUVE",
+      "format": "Single image",
+      "isCarousel": false,
+      "hook": "Avec quoi on construit votre site.",
+      "description": "Stack tech en grille de logos : Vue, Nuxt, TypeScript, Tailwind, Stripe, Docker. Flex d'expertise.",
+      "cta": "Lien bio · portfolio",
+      "status": "À faire"
+    },
+    {
+      "id": "07",
+      "phase": "LANCEMENT",
+      "week": "S03",
+      "date": "2026-05-04",
+      "day": "Lundi",
+      "time": "08:30",
+      "pillar": "MANIFESTE",
+      "format": "Carrousel 5 slides",
+      "isCarousel": true,
+      "hook": "Arrêtez de bricoler sur Wix.",
+      "description": "Post clivant. 3 raisons concrètes pour quitter les template-builders. Engagement garanti.",
+      "cta": "Commentez ‹OK› pour devis",
+      "status": "À faire"
+    },
+    {
+      "id": "08",
+      "phase": "LANCEMENT",
+      "week": "S03",
+      "date": "2026-05-06",
+      "day": "Mercredi",
+      "time": "12:30",
+      "pillar": "ÉDUCATION",
+      "format": "Reel 30 sec",
+      "isCarousel": false,
+      "hook": "Le vrai prix d'un site qui marche.",
+      "description": "Décomposition : design + dev + hébergement + maintenance. Comparer prix marché vs NMF.",
+      "cta": "DM ‹PRIX› pour simulation",
+      "status": "À faire"
+    },
+    {
+      "id": "09",
+      "phase": "LANCEMENT",
+      "week": "S03",
+      "date": "2026-05-08",
+      "day": "Vendredi",
+      "time": "18:00",
+      "pillar": "PREUVE",
+      "format": "Carrousel 7 slides",
+      "isCarousel": true,
+      "hook": "Case study : anthonyfrides.fr",
+      "description": "Avant / brief / design / dev / résultats / témoignage. Storytelling complet d'une réalisation.",
+      "cta": "Voir tout le portfolio · bio",
+      "status": "À faire"
+    },
+    {
+      "id": "10",
+      "phase": "LANCEMENT",
+      "week": "S04",
+      "date": "2026-05-11",
+      "day": "Lundi",
+      "time": "08:30",
+      "pillar": "OFFRE",
+      "format": "Carrousel 7 slides",
+      "isCarousel": true,
+      "hook": "De l'idée au site, en 5 étapes.",
+      "description": "Le process NMF décortiqué : brief (J1) → design (J1) → dev (J2) → recettes (J2) → live (J2). Illustré étape par étape.",
+      "cta": "Démarrer un projet · DM",
+      "status": "À faire"
+    },
+    {
+      "id": "11",
+      "phase": "LANCEMENT",
+      "week": "S04",
+      "date": "2026-05-13",
+      "day": "Mercredi",
+      "time": "12:30",
+      "pillar": "COULISSES",
+      "format": "Reel 15 sec",
+      "isCarousel": false,
+      "hook": "48 h de dev en timelapse.",
+      "description": "Écran de code qui défile, café, Figma, Git commits. Énergie, rythme, ambiance atelier.",
+      "cta": "Suivez pour le BTS",
+      "status": "À faire"
+    },
+    {
+      "id": "12",
+      "phase": "LANCEMENT",
+      "week": "S04",
+      "date": "2026-05-15",
+      "day": "Vendredi",
+      "time": "18:00",
+      "pillar": "OFFRE",
+      "format": "Single image",
+      "isCarousel": false,
+      "hook": "Parrainage : 6 mois de maintenance offerts.",
+      "description": "Offre parrainage mise en avant. Design type ‹billet› ou ‹ticket› éditorial.",
+      "cta": "DM ‹PARRAIN› pour en parler",
+      "status": "À faire"
+    },
+    {
+      "id": "13",
+      "phase": "AUTORITÉ",
+      "week": "S05",
+      "date": "2026-05-18",
+      "day": "Lundi",
+      "time": "08:30",
+      "pillar": "ÉDUCATION",
+      "format": "Carrousel 8 slides",
+      "isCarousel": true,
+      "hook": "5 erreurs qui tuent votre SEO local.",
+      "description": "Contenu éducatif fort : fiche Google Business mal remplie, pas d'avis, balises manquantes, NAP incohérent, site lent.",
+      "cta": "Sauvegardez ce post",
+      "status": "À faire"
+    },
+    {
+      "id": "14",
+      "phase": "AUTORITÉ",
+      "week": "S05",
+      "date": "2026-05-20",
+      "day": "Mercredi",
+      "time": "12:30",
+      "pillar": "ÉDUCATION",
+      "format": "Reel 25 sec",
+      "isCarousel": false,
+      "hook": "Pourquoi votre site est lent (et comment on corrige ça en 10 min).",
+      "description": "Live diag d'un site réel, core web vitals, astuces pratiques. Démonstration d'expertise.",
+      "cta": "DM ‹AUDIT› pour diagnostic gratuit",
+      "status": "À faire"
+    },
+    {
+      "id": "15",
+      "phase": "AUTORITÉ",
+      "week": "S05",
+      "date": "2026-05-22",
+      "day": "Vendredi",
+      "time": "18:00",
+      "pillar": "PREUVE",
+      "format": "Carrousel 5 slides",
+      "isCarousel": true,
+      "hook": "Avant / Après : refonte complète.",
+      "description": "Split-screen avant/après d'un site refait. Metrics : temps de chargement, taux de conversion, trafic.",
+      "cta": "Voir le site live · bio",
+      "status": "À faire"
+    },
+    {
+      "id": "16",
+      "phase": "AUTORITÉ",
+      "week": "S06",
+      "date": "2026-05-25",
+      "day": "Lundi",
+      "time": "08:30",
+      "pillar": "MANIFESTE",
+      "format": "Carrousel 6 slides",
+      "isCarousel": true,
+      "hook": "Le savoir-faire français, version 2026.",
+      "description": "Edito fort sur la philosophie NMF. Artisanat, excellence, fait en France, digital haut de gamme.",
+      "cta": "Partagez si d'accord",
+      "status": "À faire"
+    },
+    {
+      "id": "17",
+      "phase": "AUTORITÉ",
+      "week": "S06",
+      "date": "2026-05-27",
+      "day": "Mercredi",
+      "time": "12:30",
+      "pillar": "COULISSES",
+      "format": "Reel 30 sec",
+      "isCarousel": false,
+      "hook": "Un jour dans la vie d'un dev à Bordeaux.",
+      "description": "6 h 30 café → Figma → calls client → code → livraison. Rythme, visage, humanisation.",
+      "cta": "Suivez pour le BTS",
+      "status": "À faire"
+    },
+    {
+      "id": "18",
+      "phase": "AUTORITÉ",
+      "week": "S06",
+      "date": "2026-05-29",
+      "day": "Vendredi",
+      "time": "18:00",
+      "pillar": "PREUVE",
+      "format": "Single image",
+      "isCarousel": false,
+      "hook": "« Site livré en 2 jours comme promis. » — Anthony F.",
+      "description": "Témoignage visuel élégant, photo du client si autorisée, citation en gros en serif éditorial.",
+      "cta": "Tous les témoignages · bio",
+      "status": "À faire"
+    },
+    {
+      "id": "19",
+      "phase": "AUTORITÉ",
+      "week": "S07",
+      "date": "2026-06-01",
+      "day": "Lundi",
+      "time": "08:30",
+      "pillar": "ÉDUCATION",
+      "format": "Carrousel 7 slides",
+      "isCarousel": true,
+      "hook": "Wix vs WordPress vs site sur-mesure.",
+      "description": "Tableau comparatif honnête. Quand chaque solution a du sens. Position NMF argumentée.",
+      "cta": "Sauvegardez ce comparatif",
+      "status": "À faire"
+    },
+    {
+      "id": "20",
+      "phase": "AUTORITÉ",
+      "week": "S07",
+      "date": "2026-06-03",
+      "day": "Mercredi",
+      "time": "12:30",
+      "pillar": "OFFRE",
+      "format": "Reel 20 sec",
+      "isCarousel": false,
+      "hook": "Livraison express : comment c'est possible.",
+      "description": "Explication du process d'industrialisation. Templates préparés, stack maîtrisée, brief cadré.",
+      "cta": "DM pour bloquer un slot",
+      "status": "À faire"
+    },
+    {
+      "id": "21",
+      "phase": "AUTORITÉ",
+      "week": "S07",
+      "date": "2026-06-05",
+      "day": "Vendredi",
+      "time": "18:00",
+      "pillar": "PREUVE",
+      "format": "Carrousel 6 slides",
+      "isCarousel": true,
+      "hook": "Case study : Le Coin Burger.",
+      "description": "Projet restaurant. Brief → design → menu en ligne → réservation. Résultats : +X commandes.",
+      "cta": "Voir le site · bio",
+      "status": "À faire"
+    },
+    {
+      "id": "22",
+      "phase": "AUTORITÉ",
+      "week": "S08",
+      "date": "2026-06-08",
+      "day": "Lundi",
+      "time": "08:30",
+      "pillar": "MANIFESTE",
+      "format": "Single image",
+      "isCarousel": false,
+      "hook": "Un site web, pas une rustine.",
+      "description": "Citation forte en gros serif italique violet sur fond noir. Post d'édito court, très partageable.",
+      "cta": "Partagez · taguez un confrère",
+      "status": "À faire"
+    },
+    {
+      "id": "23",
+      "phase": "AUTORITÉ",
+      "week": "S08",
+      "date": "2026-06-10",
+      "day": "Mercredi",
+      "time": "12:30",
+      "pillar": "ÉDUCATION",
+      "format": "Reel 25 sec",
+      "isCarousel": false,
+      "hook": "3 hacks SEO local pour TPE.",
+      "description": "Trois tips rapides et actionnables : fiche GBP parfaite, avis clients, mots-clés locaux.",
+      "cta": "DM ‹SEO› pour audit",
+      "status": "À faire"
+    },
+    {
+      "id": "24",
+      "phase": "AUTORITÉ",
+      "week": "S08",
+      "date": "2026-06-12",
+      "day": "Vendredi",
+      "time": "18:00",
+      "pillar": "PREUVE",
+      "format": "Carrousel 6 slides",
+      "isCarousel": true,
+      "hook": "Portfolio : 6 sites NMF.",
+      "description": "Grille premium de 6 réalisations avec captures hero et lien. Flex de variété.",
+      "cta": "Tout voir sur nmf-agence.com",
+      "status": "À faire"
+    },
+    {
+      "id": "25",
+      "phase": "AUTORITÉ",
+      "week": "S09",
+      "date": "2026-06-15",
+      "day": "Lundi",
+      "time": "08:30",
+      "pillar": "ÉDUCATION",
+      "format": "Carrousel 8 slides",
+      "isCarousel": true,
+      "hook": "Comment rédiger des pages qui convertissent.",
+      "description": "8 principes de copywriting web : hero clair, bénéfices avant features, preuve sociale, CTA uniques.",
+      "cta": "Sauvegardez ce post",
+      "status": "À faire"
+    },
+    {
+      "id": "26",
+      "phase": "AUTORITÉ",
+      "week": "S09",
+      "date": "2026-06-17",
+      "day": "Mercredi",
+      "time": "12:30",
+      "pillar": "COULISSES",
+      "format": "Reel 15 sec",
+      "isCarousel": false,
+      "hook": "Mon setup de dev.",
+      "description": "Tour du bureau/atelier : écran, clavier, café, notes, Figma ouvert. Ambiance studio.",
+      "cta": "Suivez pour le BTS",
+      "status": "À faire"
+    },
+    {
+      "id": "27",
+      "phase": "AUTORITÉ",
+      "week": "S09",
+      "date": "2026-06-19",
+      "day": "Vendredi",
+      "time": "18:00",
+      "pillar": "OFFRE",
+      "format": "Single image",
+      "isCarousel": false,
+      "hook": "Maintenance 29 €/mois. Sérénité totale.",
+      "description": "Offre maintenance en post clair. Ce qui est inclus : mises à jour, sauvegardes, support.",
+      "cta": "DM ‹MAINTENANCE› pour détails",
+      "status": "À faire"
+    },
+    {
+      "id": "28",
+      "phase": "AUTORITÉ",
+      "week": "S10",
+      "date": "2026-06-22",
+      "day": "Lundi",
+      "time": "08:30",
+      "pillar": "ÉDUCATION",
+      "format": "Carrousel 7 slides",
+      "isCarousel": true,
+      "hook": "Le site web parfait pour un restaurant.",
+      "description": "Checklist : menu en ligne, réservation, Google Business, photos pros, avis, appel rapide. Cible persona #1.",
+      "cta": "DM pour audit gratuit",
+      "status": "À faire"
+    },
+    {
+      "id": "29",
+      "phase": "AUTORITÉ",
+      "week": "S10",
+      "date": "2026-06-24",
+      "day": "Mercredi",
+      "time": "12:30",
+      "pillar": "COULISSES",
+      "format": "Reel 30 sec",
+      "isCarousel": false,
+      "hook": "De la maquette à la mise en ligne.",
+      "description": "Timelapse d'un projet : Figma → code → staging → prod. Démonstration de maîtrise.",
+      "cta": "Démarrer un projet",
+      "status": "À faire"
+    },
+    {
+      "id": "30",
+      "phase": "AUTORITÉ",
+      "week": "S10",
+      "date": "2026-06-26",
+      "day": "Vendredi",
+      "time": "18:00",
+      "pillar": "PREUVE",
+      "format": "Carrousel 5 slides",
+      "isCarousel": true,
+      "hook": "Résultats chiffrés d'un client.",
+      "description": "Case avec graph : +XX% de trafic, -XX s de chargement, +XX réservations/mois. Preuve business.",
+      "cta": "Même résultats pour vous · DM",
+      "status": "À faire"
+    },
+    {
+      "id": "31",
+      "phase": "CONVERSION",
+      "week": "S11",
+      "date": "2026-06-29",
+      "day": "Lundi",
+      "time": "08:30",
+      "pillar": "OFFRE",
+      "format": "Single image",
+      "isCarousel": false,
+      "hook": "3 slots libres cette semaine.",
+      "description": "Post urgence/rareté. Design calendrier stylisé. Pousse à l'action.",
+      "cta": "DM ‹SLOT› pour réserver",
+      "status": "À faire"
+    },
+    {
+      "id": "32",
+      "phase": "CONVERSION",
+      "week": "S11",
+      "date": "2026-07-01",
+      "day": "Mercredi",
+      "time": "12:30",
+      "pillar": "PREUVE",
+      "format": "Reel 45 sec",
+      "isCarousel": false,
+      "hook": "Témoignage vidéo client.",
+      "description": "Reel de 30-45s avec un client qui raconte son expérience NMF. Authentique, face caméra, en extérieur.",
+      "cta": "Votre projet ? DM",
+      "status": "À faire"
+    },
+    {
+      "id": "33",
+      "phase": "CONVERSION",
+      "week": "S11",
+      "date": "2026-07-03",
+      "day": "Vendredi",
+      "time": "18:00",
+      "pillar": "OFFRE",
+      "format": "Carrousel 8 slides",
+      "isCarousel": true,
+      "hook": "Tout ce que vous devez savoir avant de démarrer.",
+      "description": "FAQ complète : prix, délai, process, maintenance, contenu, hébergement, conformité.",
+      "cta": "Devis gratuit · DM",
+      "status": "À faire"
+    },
+    {
+      "id": "34",
+      "phase": "CONVERSION",
+      "week": "S12",
+      "date": "2026-07-06",
+      "day": "Lundi",
+      "time": "08:30",
+      "pillar": "ÉDUCATION",
+      "format": "Carrousel 6 slides",
+      "isCarousel": true,
+      "hook": "Checklist avant de lancer votre site.",
+      "description": "10 points à cocher : domaine, hébergement, mentions légales, RGPD, pixel, analytics, SSL, sitemap.",
+      "cta": "Sauvegardez et partagez",
+      "status": "À faire"
+    },
+    {
+      "id": "35",
+      "phase": "CONVERSION",
+      "week": "S12",
+      "date": "2026-07-08",
+      "day": "Mercredi",
+      "time": "12:30",
+      "pillar": "COULISSES",
+      "format": "Reel 20 sec",
+      "isCarousel": false,
+      "hook": "Pourquoi je préfère coder que prospecter.",
+      "description": "Post perso, vrai, raconte la philosophie du compte : bosser bien, les clients viennent seuls.",
+      "cta": "Si ça te parle, DM",
+      "status": "À faire"
+    },
+    {
+      "id": "36",
+      "phase": "CONVERSION",
+      "week": "S12",
+      "date": "2026-07-10",
+      "day": "Vendredi",
+      "time": "18:00",
+      "pillar": "OFFRE",
+      "format": "Single image",
+      "isCarousel": false,
+      "hook": "Dernière semaine : parrainage offert.",
+      "description": "Offre limitée. Scarcity + clair CTA. Design type ‹ticket dernier chance›.",
+      "cta": "DM ‹DERNIÈRE› avant vendredi",
+      "status": "À faire"
+    }
+  ],
+  "stories": [
+    {
+      "day": "Jour",
+      "type": "Type de story",
+      "content": "Contenu type",
+      "tool": "Outil interactif",
+      "goal": "Objectif"
+    },
+    {
+      "day": "Lundi",
+      "type": "Repost feed",
+      "content": "Repost de la carte du jour en story avec sticker ‹Nouveau post ↓›",
+      "tool": "Sticker post",
+      "goal": "Remonter le post dans les feeds"
+    },
+    {
+      "day": "Lundi",
+      "type": "Annonce semaine",
+      "content": "Ce qu'on prépare cette semaine : teasing du prochain post",
+      "tool": "-",
+      "goal": "Anticipation, engagement"
+    },
+    {
+      "day": "Mardi",
+      "type": "Behind-the-scenes",
+      "content": "Capture d'écran du code ou Figma en cours + voice-over court",
+      "tool": "-",
+      "goal": "Humanisation, expertise"
+    },
+    {
+      "day": "Mercredi",
+      "type": "Poll",
+      "content": "‹Vous avez un site pro ? Oui / Non›  ou ‹Wix c'est… ok / pas ok›",
+      "tool": "Poll",
+      "goal": "Engagement, data qualifiée"
+    },
+    {
+      "day": "Mercredi",
+      "type": "Repost feed",
+      "content": "Repost du reel éducatif du jour",
+      "tool": "Sticker post",
+      "goal": "Visibilité du reel"
+    },
+    {
+      "day": "Jeudi",
+      "type": "Question ouverte",
+      "content": "‹Quel est votre pire expérience de site web ?›",
+      "tool": "Questions",
+      "goal": "Collecte de leads chauds"
+    },
+    {
+      "day": "Jeudi",
+      "type": "Témoignage éclair",
+      "content": "Capture de DM client avec accord + ‹Merci à @client !›",
+      "tool": "Sticker mention",
+      "goal": "Preuve sociale"
+    },
+    {
+      "day": "Vendredi",
+      "type": "Repost feed",
+      "content": "Repost du post de conversion du jour",
+      "tool": "Sticker post",
+      "goal": "Maximiser CTA week-end"
+    },
+    {
+      "day": "Vendredi",
+      "type": "Agenda / dispo",
+      "content": "‹Il reste 2 slots pour la semaine prochaine›",
+      "tool": "Sticker lien",
+      "goal": "Conversion"
+    },
+    {
+      "day": "Samedi",
+      "type": "Perso / lifestyle",
+      "content": "Moment perso : sortie café, balade, livre. 1 à 2 stories légères.",
+      "tool": "-",
+      "goal": "Humanisation"
+    },
+    {
+      "day": "Dimanche",
+      "type": "Récap / prévisu",
+      "content": "‹La semaine prochaine on parle de… ›",
+      "tool": "Sticker compte",
+      "goal": "Fidélisation"
+    }
+  ],
+  "kpis": [
+    {
+      "indicator": "Indicateur",
+      "objective": "Objectif M3",
+      "month1": "Mois 1",
+      "month2": "Mois 2",
+      "month3": "Mois 3"
+    },
+    {
+      "indicator": "Followers (cumul fin de mois)",
+      "objective": 1000,
+      "month1": 0,
+      "month2": 0,
+      "month3": 0
+    },
+    {
+      "indicator": "Reach moyen par post",
+      "objective": 3000,
+      "month1": 0,
+      "month2": 0,
+      "month3": 0
+    },
+    {
+      "indicator": "Taux de sauvegarde moyen (%)",
+      "objective": 2,
+      "month1": 0,
+      "month2": 0,
+      "month3": 0
+    },
+    {
+      "indicator": "Taux d'engagement moyen (%)",
+      "objective": 5,
+      "month1": 0,
+      "month2": 0,
+      "month3": 0
+    },
+    {
+      "indicator": "DM entrants qualifiés",
+      "objective": 5,
+      "month1": 0,
+      "month2": 0,
+      "month3": 0
+    },
+    {
+      "indicator": "Clics sur lien bio",
+      "objective": 60,
+      "month1": 0,
+      "month2": 0,
+      "month3": 0
+    },
+    {
+      "indicator": "Devis demandés",
+      "objective": 3,
+      "month1": 0,
+      "month2": 0,
+      "month3": 0
+    },
+    {
+      "indicator": "Clients signés via Instagram",
+      "objective": 1,
+      "month1": 0,
+      "month2": 0,
+      "month3": 0
+    }
+  ],
+  "hashtags": [
+    {
+      "level": "Niveau",
+      "tags": "Hashtags",
+      "usage": "Usage"
+    },
+    {
+      "level": "Larges (portée)",
+      "tags": "#agenceweb #sitewebpro #creationsite #webdesign #siteinternet #webdesigner",
+      "usage": "3 par post"
+    },
+    {
+      "level": "Moyens (sweet spot)",
+      "tags": "#agencewebfrance #sitewebprofessionnel #webdesignfrance #freelancebordeaux #digitalbordeaux #webagency",
+      "usage": "4 par post"
+    },
+    {
+      "level": "Nichés (ciblés)",
+      "tags": "#siteen48h #webbordeaux #artisanconnecte #restaurantconnecte #tpefrance #independantsweb #sitevitrine299",
+      "usage": "4 par post"
+    },
+    {
+      "level": "Marque (branding)",
+      "tags": "#nmfagence #livreen48h #siteweb299",
+      "usage": "1 par post"
+    }
+  ]
+}
